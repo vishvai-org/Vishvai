@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VishvAI | AI Infrastructure & Intelligent Energy</title>
+<title>VishvAI</title>
 
 <style>
 body {
@@ -13,38 +13,51 @@ body {
   color:#173026;
 }
 
+/* NAVBAR */
+nav {
+  background:white;
+  padding:20px 0;
+  border-bottom:1px solid #e0efe3;
+}
+
+.nav-container {
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.nav-links a {
+  margin-left:25px;
+  text-decoration:none;
+  color:#14532d;
+  font-weight:500;
+}
+
+/* HERO */
+.hero {
+  padding:120px 0;
+  background:linear-gradient(135deg,#ffffff,#eaf7ec);
+}
+
 .container {
   width:90%;
   max-width:1200px;
   margin:auto;
 }
 
-header {
-  background:white;
-  border-bottom:1px solid #e0efe3;
-  padding:20px 0;
-}
-
-header h1 {
-  margin:0;
-  color:#14532d;
-}
-
-.hero {
-  padding:120px 0;
-  background:linear-gradient(135deg,#ffffff,#eaf7ec);
-}
-
-.hero h2 {
-  font-size:52px;
+.hero h1 {
+  font-size:56px;
   max-width:800px;
   color:#14532d;
 }
 
 .hero p {
-  font-size:20px;
   margin-top:20px;
-  max-width:700px;
+  font-size:20px;
+  max-width:650px;
   color:#4a6b57;
 }
 
@@ -54,20 +67,22 @@ header h1 {
   padding:14px 28px;
   background:#166534;
   color:white;
-  border-radius:10px;
+  border-radius:8px;
   text-decoration:none;
 }
 
+/* SECTION */
 section {
   padding:90px 0;
 }
 
-h3 {
+h2 {
   font-size:36px;
   margin-bottom:20px;
   color:#14532d;
 }
 
+/* GRID */
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
@@ -87,28 +102,17 @@ h3 {
   transform:translateY(-5px);
 }
 
-.card h4 {
-  margin-bottom:10px;
-  color:#14532d;
-}
-
-.card p {
-  color:#4a6b57;
-}
-
-.highlight {
+/* ALT SECTION */
+.alt {
   background:white;
-  padding:40px;
-  border-radius:12px;
-  border:1px solid #e0efe3;
 }
 
+/* FOOTER */
 footer {
   text-align:center;
   padding:40px;
   background:white;
   border-top:1px solid #e0efe3;
-  color:#4a6b57;
 }
 </style>
 
@@ -116,16 +120,26 @@ footer {
 
 <body>
 
-<header>
-<div class="container">
-<h1>VishvAI</h1>
-</div>
-</header>
+<!-- NAVBAR -->
+<nav>
+<div class="nav-container">
+<h2>VishvAI</h2>
 
+<div class="nav-links">
+<a href="#">About</a>
+<a href="#">Capabilities</a>
+<a href="#">Focus</a>
+<a href="#">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
 <section class="hero">
 <div class="container">
 
-<h2>Where AI infrastructure meets intelligent energy</h2>
+<h1>Where AI infrastructure meets intelligent energy</h1>
 
 <p>
 VishvAI is building a platform at the intersection of AI infrastructure,
@@ -138,85 +152,88 @@ of high-growth digital infrastructure.
 </div>
 </section>
 
+<!-- ABOUT -->
 <section>
 <div class="container">
 
-<h3>About VishvAI</h3>
+<h2>About VishvAI</h2>
 
-<div class="highlight">
 <p>
-AI infrastructure growth is driving unprecedented demand for energy systems,
-electrical engineering capability, and infrastructure readiness.
-VishvAI is focused on enabling this transformation through strategic
-partnerships, execution support, and scalable delivery models.
+AI infrastructure growth is driving massive demand for power, engineering capability,
+and infrastructure readiness. VishvAI is focused on enabling this transformation
+through partnerships, execution support, and scalable delivery.
 </p>
-</div>
 
 </div>
 </section>
 
-<section>
+<!-- CAPABILITIES -->
+<section class="alt">
 <div class="container">
 
-<h3>Capabilities</h3>
+<h2>Capabilities</h2>
 
 <div class="grid">
 
 <div class="card">
-<h4>AI Infrastructure Advisory</h4>
-<p>Strategic planning for energy-ready AI environments and high-performance compute systems.</p>
+<h3>AI Infrastructure Advisory</h3>
+<p>Strategy for AI-ready infrastructure and energy systems.</p>
 </div>
 
 <div class="card">
-<h4>Energy Technology Partnerships</h4>
-<p>Collaboration with emerging energy companies enabling next-generation data centers.</p>
+<h3>Energy Technology Partnerships</h3>
+<p>Collaboration with next-generation energy companies.</p>
 </div>
 
 <div class="card">
-<h4>Infrastructure Execution</h4>
-<p>Electrical engineering and project support for infrastructure programs.</p>
+<h3>Infrastructure Execution</h3>
+<p>Electrical engineering and delivery support.</p>
 </div>
 
 <div class="card">
-<h4>Global Scale Support</h4>
-<p>Offshore and scalable delivery models for AI and infrastructure systems.</p>
+<h3>Global Scale Support</h3>
+<p>Offshore and scalable delivery models.</p>
 </div>
 
 </div>
+
 </div>
 </section>
 
+<!-- FOCUS -->
 <section>
 <div class="container">
 
-<h3>Focus Areas</h3>
+<h2>Focus Areas</h2>
 
 <div class="grid">
 
 <div class="card">
-<h4>AI Data Center Energy</h4>
-<p>Energy systems supporting high-density compute environments.</p>
+<h3>AI Data Centers</h3>
+<p>Energy systems for high-density compute environments.</p>
 </div>
 
 <div class="card">
-<h4>Electrical Engineering</h4>
-<p>Infrastructure capability for power and systems design.</p>
+<h3>Electrical Engineering</h3>
+<p>Infrastructure capability for power systems.</p>
 </div>
 
 <div class="card">
-<h4>Energy Innovation</h4>
-<p>Partnerships with next-generation energy technology providers.</p>
+<h3>Energy Innovation</h3>
+<p>Partnerships with emerging energy technologies.</p>
 </div>
 
 <div class="card">
-<h4>Infrastructure Scale</h4>
-<p>Delivery models supporting long-term infrastructure growth.</p>
+<h3>Infrastructure Scale</h3>
+<p>Models supporting long-term growth.</p>
 </div>
 
 </div>
+
 </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
 <p>© 2026 VishvAI</p>
 </footer>
