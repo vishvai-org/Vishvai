@@ -1,242 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VishvAI</title>
-
-<style>
-body {
-  margin:0;
-  font-family: 'Segoe UI', sans-serif;
-  background:#f6fbf6;
-  color:#173026;
-}
-
-/* NAVBAR */
-nav {
-  background:white;
-  padding:20px 0;
-  border-bottom:1px solid #e0efe3;
-}
-
-.nav-container {
-  width:90%;
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.nav-links a {
-  margin-left:25px;
-  text-decoration:none;
-  color:#14532d;
-  font-weight:500;
-}
-
-/* HERO */
-.hero {
-  padding:120px 0;
-  background:linear-gradient(135deg,#ffffff,#eaf7ec);
-}
-
-.container {
-  width:90%;
-  max-width:1200px;
-  margin:auto;
-}
-
-.hero h1 {
-  font-size:56px;
-  max-width:800px;
-  color:#14532d;
-}
-
-.hero p {
-  margin-top:20px;
-  font-size:20px;
-  max-width:650px;
-  color:#4a6b57;
-}
-
-.btn {
-  display:inline-block;
-  margin-top:30px;
-  padding:14px 28px;
-  background:#166534;
-  color:white;
-  border-radius:8px;
-  text-decoration:none;
-}
-
-/* SECTION */
-section {
-  padding:90px 0;
-}
-
-h2 {
-  font-size:36px;
-  margin-bottom:20px;
-  color:#14532d;
-}
-
-/* GRID */
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:25px;
-  margin-top:40px;
-}
-
-.card {
-  background:white;
-  padding:30px;
-  border-radius:12px;
-  border:1px solid #e0efe3;
-  transition:0.2s;
-}
-
-.card:hover {
-  transform:translateY(-5px);
-}
-
-/* ALT SECTION */
-.alt {
-  background:white;
-}
-
-/* FOOTER */
-footer {
-  text-align:center;
-  padding:40px;
-  background:white;
-  border-top:1px solid #e0efe3;
-}
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VishvAI | Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f6fbf6;
+      color: #173026;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+    nav {
+      background: white;
+      border-bottom: 1px solid #e0efe3;
+      padding: 18px 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 32px;
+      font-weight: 700;
+      color: #14532d;
+      text-decoration: none;
+    }
+    .nav-links a {
+      margin-left: 24px;
+      text-decoration: none;
+      color: #14532d;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      color: #166534;
+    }
+    .hero {
+      padding: 110px 0;
+      background: linear-gradient(135deg, #ffffff, #eaf7ec);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    h1 {
+      font-size: 58px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+      color: #14532d;
+      max-width: 780px;
+    }
+    .hero p {
+      font-size: 20px;
+      color: #4a6b57;
+      max-width: 700px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 28px;
+      background: #166534;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover {
+      background: #14532d;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #e0efe3;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(20, 83, 45, 0.08);
+    }
+    .panel h3 {
+      margin-top: 0;
+      color: #14532d;
+      font-size: 24px;
+    }
+    .panel p {
+      color: #4a6b57;
+      line-height: 1.7;
+    }
+    section {
+      padding: 90px 0;
+    }
+    h2 {
+      font-size: 38px;
+      margin-bottom: 18px;
+      color: #14532d;
+    }
+    .lead {
+      font-size: 19px;
+      color: #4a6b57;
+      line-height: 1.7;
+      max-width: 900px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e0efe3;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.06);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #14532d;
+      font-size: 22px;
+    }
+    .card p {
+      color: #4a6b57;
+      line-height: 1.7;
+    }
+    .alt {
+      background: white;
+      border-top: 1px solid #e0efe3;
+      border-bottom: 1px solid #e0efe3;
+    }
+    footer {
+      text-align: center;
+      padding: 36px;
+      background: white;
+      border-top: 1px solid #e0efe3;
+      color: #4a6b57;
+    }
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 42px;
+      }
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .nav-links a {
+        margin-left: 0;
+        margin-right: 18px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <nav>
+    <div class="container nav-container">
+      <a class="brand" href="index.html">VishvAI</a>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="focus.html">Focus Areas</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-<!-- NAVBAR -->
-<nav>
-<div class="nav-container">
-<h2>VishvAI</h2>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Where AI infrastructure meets intelligent energy</h1>
+        <p>
+          VishvAI is building a platform at the intersection of AI infrastructure,
+          energy innovation, and strategic partnerships supporting the next generation
+          of high-growth digital infrastructure.
+        </p>
+        <a class="btn" href="contact.html">Start a Conversation</a>
+      </div>
+      <div class="panel">
+        <h3>Why VishvAI</h3>
+        <p>
+          AI growth is creating new demand for power systems, infrastructure readiness,
+          electrical engineering capability, and energy-aligned execution. VishvAI is
+          being positioned to support that shift through advisory, partnerships, and
+          scalable delivery.
+        </p>
+      </div>
+    </div>
+  </section>
 
-<div class="nav-links">
-  <a href="#about">About</a>
-  <a href="#capabilities">Capabilities</a>
-  <a href="#focus">Focus</a>
-  <a href="#contact">Contact</a>
-</div>
+  <section>
+    <div class="container">
+      <h2>Built for the AI infrastructure era</h2>
+      <p class="lead">
+        VishvAI is designed to look beyond a traditional services model. The company
+        is being built around the long-term need for energy-ready AI environments,
+        strategic energy partnerships, and infrastructure execution capability.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>AI Infrastructure</h3>
+          <p>Support for next-generation digital infrastructure and energy-intensive environments.</p>
+        </div>
+        <div class="card">
+          <h3>Energy Innovation</h3>
+          <p>Partnership models with emerging companies in power, storage, and intelligent energy systems.</p>
+        </div>
+        <div class="card">
+          <h3>Execution Capability</h3>
+          <p>Electrical engineering and project support, positioned as infrastructure capability rather than staffing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-</div>
-</nav>
+  <section class="alt">
+    <div class="container">
+      <h2>Explore VishvAI</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>About</h3>
+          <p>Learn the market thesis behind VishvAI and why AI growth is creating an energy infrastructure opportunity.</p>
+          <a class="btn" href="about.html">View About</a>
+        </div>
+        <div class="card">
+          <h3>Capabilities</h3>
+          <p>See the business pillars that position VishvAI as a strategic infrastructure platform.</p>
+          <a class="btn" href="capabilities.html">View Capabilities</a>
+        </div>
+        <div class="card">
+          <h3>Focus Areas</h3>
+          <p>Review the market areas where VishvAI is building depth and long-term relevance.</p>
+          <a class="btn" href="focus.html">View Focus Areas</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- HERO -->
-<section class="hero">
-<div class="container">
-
-<h1>Where AI infrastructure meets intelligent energy</h1>
-
-<p>
-VishvAI is building a platform at the intersection of AI infrastructure,
-energy innovation, and strategic partnerships supporting the next generation
-of high-growth digital infrastructure.
-</p>
-
-<a class="btn" href="mailto:info@vishvai.org">Start a Conversation</a>
-
-</div>
-</section>
-
-<!-- ABOUT -->
-<section>
-<div class="container">
-
-<h2>About VishvAI</h2>
-
-<p>
-AI infrastructure growth is driving massive demand for power, engineering capability,
-and infrastructure readiness. VishvAI is focused on enabling this transformation
-through partnerships, execution support, and scalable delivery.
-</p>
-
-</div>
-</section>
-
-<!-- CAPABILITIES -->
-<section class="alt">
-<div class="container">
-
-<h2>Capabilities</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>AI Infrastructure Advisory</h3>
-<p>Strategy for AI-ready infrastructure and energy systems.</p>
-</div>
-
-<div class="card">
-<h3>Energy Technology Partnerships</h3>
-<p>Collaboration with next-generation energy companies.</p>
-</div>
-
-<div class="card">
-<h3>Infrastructure Execution</h3>
-<p>Electrical engineering and delivery support.</p>
-</div>
-
-<div class="card">
-<h3>Global Scale Support</h3>
-<p>Offshore and scalable delivery models.</p>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- FOCUS -->
-<section>
-<div class="container">
-
-<h2>Focus Areas</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>AI Data Centers</h3>
-<p>Energy systems for high-density compute environments.</p>
-</div>
-
-<div class="card">
-<h3>Electrical Engineering</h3>
-<p>Infrastructure capability for power systems.</p>
-</div>
-
-<div class="card">
-<h3>Energy Innovation</h3>
-<p>Partnerships with emerging energy technologies.</p>
-</div>
-
-<div class="card">
-<h3>Infrastructure Scale</h3>
-<p>Models supporting long-term growth.</p>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-<p>© 2026 VishvAI</p>
-</footer>
-
+  <footer>
+    <p>© 2026 VishvAI</p>
+  </footer>
 </body>
 </html>
