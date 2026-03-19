@@ -4,156 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VishvAI | About</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: #f6fbf6;
-      color: #173026;
-    }
-    .container {
-      width: 90%;
-      max-width: 1100px;
-      margin: auto;
-    }
-    nav {
-      background: white;
-      border-bottom: 1px solid #e0efe3;
-      padding: 18px 0;
-    }
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand {
-      font-size: 32px;
-      font-weight: 700;
-      color: #14532d;
-      text-decoration: none;
-    }
-    .nav-links a {
-      margin-left: 24px;
-      text-decoration: none;
-      color: #14532d;
-      font-weight: 500;
-    }
-    .hero {
-      padding: 90px 0 50px;
-      background: linear-gradient(135deg, #ffffff, #eef8ef);
-      border-bottom: 1px solid #e0efe3;
-    }
-    h1 {
-      font-size: 52px;
-      color: #14532d;
-      margin-bottom: 16px;
-    }
-    .hero p, p {
-      color: #4a6b57;
-      line-height: 1.8;
-      font-size: 19px;
-    }
-    section {
-      padding: 70px 0;
-    }
-    .panel {
-      background: white;
-      border: 1px solid #e0efe3;
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 8px 24px rgba(20,83,45,0.06);
-      margin-top: 28px;
-    }
-    h2 {
-      font-size: 34px;
-      color: #14532d;
-      margin-bottom: 16px;
-    }
-    ul {
-      color: #4a6b57;
-      line-height: 1.9;
-      font-size: 18px;
-    }
-    footer {
-      text-align: center;
-      padding: 36px;
-      background: white;
-      border-top: 1px solid #e0efe3;
-      color: #4a6b57;
-    }
-    @media (max-width: 900px) {
-      .nav-container {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-      .nav-links a {
-        margin-left: 0;
-        margin-right: 18px;
-      }
-      h1 {
-        font-size: 40px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <nav>
     <div class="container nav-container">
       <a class="brand" href="index.html">VishvAI</a>
       <div class="nav-links">
-        <a href="about.html">About</a>
-        <a href="capabilities.html">Capabilities</a>
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About</a>
+        <a href="services.html">Services</a>
         <a href="focus.html">Focus Areas</a>
+        <a href="mission.html">Mission</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
   </nav>
 
-  <div class="hero">
-    <div class="container">
-      <h1>About VishvAI</h1>
-      <p>
-        VishvAI is being built around a simple market reality: AI growth is driving
-        massive new demand for infrastructure, energy readiness, and technical capability.
+  <header class="hero">
+    <div class="container hero-inner">
+      <span class="kicker">About VishvAI</span>
+      <h1>Built for the infrastructure demands created by the AI era</h1>
+      <p class="lead">
+        VishvAI is a strategic innovation company focused on the intersection of
+        artificial intelligence and energy infrastructure.
       </p>
     </div>
-  </div>
+  </header>
 
   <section>
     <div class="container">
       <h2>Our Thesis</h2>
-      <p>
+      <p class="lead">
         As AI infrastructure expands, the challenge is no longer just software and compute.
         The real bottlenecks increasingly include power availability, energy systems,
         electrical engineering capability, and deployment models that can support
         high-growth digital environments.
       </p>
 
-      <div class="panel">
+      <div class="panel" style="margin-top:32px;">
         <p>
-          VishvAI is positioned at that intersection. The business is intended to
-          support AI infrastructure growth through energy-aligned strategy, partnership
-          development, and execution capability.
+          VishvAI is positioned at that intersection. We work with emerging technology
+          companies and infrastructure stakeholders to accelerate commercialization, build
+          industry partnerships, and support deployment of innovative solutions across
+          energy-intensive environments.
         </p>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="container">
       <h2>How VishvAI Thinks About the Market</h2>
-      <ul>
+      <ul class="list">
         <li>AI infrastructure growth is creating sustained demand for energy-ready systems.</li>
         <li>Emerging energy companies need commercial pathways into real infrastructure environments.</li>
-        <li>Electrical engineering support remains important, but should be framed as capability, not staffing.</li>
+        <li>Electrical engineering support is important, but should be framed as capability, not staffing.</li>
         <li>Long-term value comes from combining advisory, partnerships, and implementation support.</li>
+        <li>AI can improve infrastructure intelligence, energy efficiency, and long-term scalability.</li>
       </ul>
     </div>
   </section>
 
-  <footer>
-    <p>© 2026 VishvAI</p>
-  </footer>
+  <footer class="footer">© 2026 VishvAI</footer>
 </body>
 </html>
