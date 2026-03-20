@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'>
+<defs>
+<linearGradient id='g1' x1='0' x2='1'><stop stop-color='#f6fbf7'/><stop offset='1' stop-color='#e5f4e9'/></linearGradient>
+<linearGradient id='g2' x1='0' x2='1'><stop stop-color='#2d7b49'/><stop offset='1' stop-color='#8ac09a'/></linearGradient>
+</defs>
+<rect width='1200' height='800' fill='url(#g1)'/>
+<circle cx='1010' cy='120' r='170' fill='#dcefe1'/>
+<circle cx='150' cy='650' r='220' fill='#edf8ef'/>
+<rect x='100' y='210' width='1000' height='380' rx='26' fill='white' stroke='#d8eadf' stroke-width='3'/>
+<rect x='150' y='260' width='420' height='280' rx='18' fill='#15472a'/>
+<rect x='610' y='260' width='160' height='120' rx='18' fill='#edf8ef' stroke='#c9e4d0'/>
+<rect x='790' y='260' width='160' height='120' rx='18' fill='#edf8ef' stroke='#c9e4d0'/>
+<rect x='970' y='260' width='80' height='120' rx='18' fill='#edf8ef' stroke='#c9e4d0'/>
+<rect x='610' y='400' width='440' height='36' rx='10' fill='#dcefe1'/>
+<rect x='610' y='454' width='360' height='24' rx='8' fill='#e9f5ec'/>
+<rect x='610' y='490' width='310' height='24' rx='8' fill='#e9f5ec'/>
+<path d='M210 470 C270 410 325 390 390 340 C450 295 490 270 530 310' fill='none' stroke='url(#g2)' stroke-width='10' stroke-linecap='round'/>
+<circle cx='210' cy='470' r='10' fill='#8ac09a'/><circle cx='390' cy='340' r='10' fill='#8ac09a'/><circle cx='530' cy='310' r='10' fill='#8ac09a'/>
+<text x='170' y='310' fill='white' font-family='Arial' font-size='28' font-weight='700'>AI Infrastructure</text>
+<text x='170' y='345' fill='#d8eadf' font-family='Arial' font-size='20'>Energy-first growth model</text>
+</svg>
