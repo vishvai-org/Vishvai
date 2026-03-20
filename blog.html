@@ -3,8 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VishvAI | Blog</title>
+<title>VishvAI | Insights</title>
+<meta name="description" content="Insights from VishvAI on AI infrastructure, power strategy, energy resilience, and the operating realities behind high-growth compute environments." />
 <link rel="stylesheet" href="styles.css" />
+<style>
+  .insight-hero{padding-bottom:64px}
+  .hero-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch;margin-top:30px}
+  .editor-note{padding:28px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .editor-note p + p{margin-top:14px}
+  .editor-note .subtle{margin-bottom:10px}
+  .editor-list{display:grid;gap:18px}
+  .editor-item{padding:22px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.82)}
+  .editor-item h3{font-size:22px;margin-bottom:8px}
+  .section-intro{max-width:760px}
+  .article-card{padding:30px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+  .article-card .meta{font-size:12px;color:var(--green-600);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+  .article-card h3{font-size:26px;margin:0}
+  .article-card p{font-size:17px}
+  .article-card .link{font-weight:700;color:var(--green-700)}
+  .pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+  .pillar{padding:26px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pillar p{font-size:16px}
+  .cta-band{background:linear-gradient(135deg,#1f6037 0%,#15472a 100%);color:#fff;border-top:1px solid rgba(255,255,255,.08);border-bottom:none}
+  .cta-band h2,.cta-band p,.cta-band li{color:#fff}
+  .cta-shell{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  .cta-box{padding:28px;border-radius:var(--radius);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .cta-box .btn-secondary{background:#fff}
+  @media (max-width:980px){
+    .hero-panel,.pillar-grid,.cta-shell{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
 
@@ -12,75 +40,111 @@
   <div class="container nav-container">
     <a class="brand" href="index.html">VishvAI<small>AI Infrastructure • Energy Innovation</small></a>
     <div class="nav-links">
-      <a href="index.html" >Home</a>
-      <a href="about.html" >About</a>
-      <a href="services.html" >Services</a>
-      <a href="focus.html" >Focus Areas</a>
-      <a href="mission.html" >Mission</a>
-      <a href="careers.html" >Careers</a>
-      <a href="blog.html" class="active">Blog</a>
-      <a href="contact.html" >Contact</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="focus.html">Focus Areas</a>
+      <a href="mission.html">Mission</a>
+      <a href="careers.html">Careers</a>
+      <a href="blog.html" class="active">Insights</a>
+      <a href="contact.html">Contact</a>
     </div>
   </div>
 </nav>
 
-
-<header class="hero">
+<header class="hero insight-hero">
   <div class="container hero-inner">
-    <span class="kicker">Blog & Market Notes</span>
-    <h1>Insights at the intersection of AI infrastructure and energy innovation.</h1>
+    <span class="kicker">Insights</span>
+    <h1>Clear thinking on the energy reality behind AI infrastructure.</h1>
     <p class="lead">
-      Use this page to publish your market thinking, highlight emerging technologies, and show customers
-      that VishvAI understands the ecosystem it wants to serve.
+      VishvAI publishes practical perspectives on data center power, infrastructure readiness, energy partnerships,
+      and the operating decisions shaping the next generation of AI growth.
     </p>
+
+    <div class="hero-panel">
+      <div class="image-card panel">
+        <img src="blog.svg" alt="Abstract illustration representing insight coverage across AI infrastructure and energy systems" />
+        <div class="content">
+          <h3>What readers should expect</h3>
+          <p>
+            Short, commercially useful analysis for operators, infrastructure teams, and energy innovators—focused on execution,
+            not hype.
+          </p>
+        </div>
+      </div>
+
+      <div class="editor-note">
+        <div class="subtle">Editorial focus</div>
+        <div class="editor-list">
+          <div class="editor-item">
+            <h3>Infrastructure-first</h3>
+            <p>Content should help buyers and partners understand practical power, execution, and deployment issues.</p>
+          </div>
+          <div class="editor-item">
+            <h3>Commercially relevant</h3>
+            <p>Every post should connect market change to real operating implications for data centers and infrastructure teams.</p>
+          </div>
+          <div class="editor-item">
+            <h3>Credible tone</h3>
+            <p>Keep the voice strategic and informed, but grounded in systems, projects, and decisions—not thought-leadership clichés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
 <section>
   <div class="container">
-    <div class="subtle">Featured VishvAI articles</div>
+    <div class="subtle">Featured perspectives</div>
+    <h2>Strong article concepts that make the site look established.</h2>
+    <p class="lead section-intro">
+      Replace placeholder blog language with a small set of high-quality cornerstone posts. Even three to five well-written
+      pieces will make the business feel more serious, informed, and partnership-ready.
+    </p>
+
     <div class="grid-3">
-      <div class="blog-card image-card">
-        <img src="blog.svg" alt="Abstract blog and insights illustration" />
-        <div class="content">
-          <div class="meta">Foundational insight</div>
-          <h3>Why energy may become the defining bottleneck for AI infrastructure growth</h3>
-          <p>Explain why power, readiness, and engineering execution deserve more attention than most AI infrastructure conversations currently give them.</p>
-        </div>
-      </div>
-      <div class="blog-card">
-        <div class="meta">Future article</div>
-        <h3>How data centers can think about electrical engineering capability as a strategic advantage</h3>
-        <p>Frame talent and execution support as part of infrastructure reliability, not just project staffing.</p>
-      </div>
-      <div class="blog-card">
-        <div class="meta">Future article</div>
-        <h3>What energy innovators need to understand about entering AI infrastructure markets</h3>
-        <p>Show that VishvAI can become a bridge between emerging energy technologies and real infrastructure buyers.</p>
-      </div>
+      <article class="article-card">
+        <div class="meta">Cornerstone article</div>
+        <h3>Why power availability is becoming the critical constraint on AI infrastructure growth</h3>
+        <p>Explain how grid limits, interconnection timelines, onsite generation options, and facility readiness now shape expansion decisions as much as compute demand does.</p>
+        <span class="link">Publish as flagship insight</span>
+      </article>
+      <article class="article-card">
+        <div class="meta">Operator perspective</div>
+        <h3>What data center teams should look for in electrical engineering execution partners</h3>
+        <p>Show that delivery capability affects commissioning quality, uptime confidence, schedule risk, and long-term infrastructure resilience.</p>
+        <span class="link">Useful for customer conversations</span>
+      </article>
+      <article class="article-card">
+        <div class="meta">Partnership perspective</div>
+        <h3>How emerging energy companies can become relevant to AI infrastructure buyers</h3>
+        <p>Frame what buyers actually need: reliability, integration fit, project credibility, and commercial practicality rather than technology claims alone.</p>
+        <span class="link">Useful for partner positioning</span>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="alt">
   <div class="container">
-    <div class="subtle">Company snippets</div>
-    <h2>Examples of energy companies relevant to the broader market conversation.</h2>
-    <div class="grid-3">
-      <div class="blog-card">
-        <div class="badge">Bloom Energy</div>
-        <h3>Data center power relevance</h3>
-        <p>Bloom Energy positions itself around onsite power and data center applications, including fuel-cell-based power generation for data centers and AI-era power challenges.</p>
+    <div class="subtle">Content pillars</div>
+    <h2>Build the insights page around three recurring themes.</h2>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="badge">AI Infrastructure</div>
+        <h3>Power and facility readiness</h3>
+        <p>Cover utility constraints, backup systems, commissioning, electrical design, energy resilience, and how infrastructure teams make deployment decisions.</p>
       </div>
-      <div class="blog-card">
-        <div class="badge">Plug Power</div>
-        <h3>Hydrogen & stationary power relevance</h3>
-        <p>Plug Power describes its business around hydrogen and fuel cell solutions, including stationary power and electrolyzer-related infrastructure.</p>
+      <div class="pillar">
+        <div class="badge">Execution</div>
+        <h3>Engineering capability and delivery</h3>
+        <p>Write about talent, project execution, implementation challenges, and the operational details that separate credible infrastructure support from generic staffing.</p>
       </div>
-      <div class="blog-card">
-        <div class="badge">SunHydrogen</div>
-        <h3>Emerging technology relevance</h3>
-        <p>SunHydrogen is developing renewable hydrogen technology based on producing hydrogen using sunlight and water, which makes it an example of long-horizon energy innovation to watch.</p>
+      <div class="pillar">
+        <div class="badge">Partnerships</div>
+        <h3>Energy technologies entering the market</h3>
+        <p>Highlight technologies only when they are relevant to deployment realities such as distributed generation, storage, resilience, and cost-effective scaling.</p>
       </div>
     </div>
   </div>
@@ -88,22 +152,49 @@
 
 <section>
   <div class="container split">
-    <div class="image-card panel">
-      <img src="partnerships.svg" alt="Abstract illustration of ecosystem partnerships" />
-      <div class="content">
-        <h3>How to use this page strategically</h3>
-        <p>Write short market notes and company snapshots to show customers and partners that VishvAI has real point of view and ecosystem awareness.</p>
+    <div>
+      <div class="subtle">What to remove</div>
+      <h2>Eliminate every sign that the page is still in workshop mode.</h2>
+      <ul class="list">
+        <li>Remove labels like “Future article,” “How to use this page strategically,” and “Content strategy.”</li>
+        <li>Remove company name-dropping unless it directly supports a real analysis piece.</li>
+        <li>Do not explain what the blog is supposed to do for the business; make the page itself demonstrate it.</li>
+        <li>Replace internal planning language with article titles, summaries, and a clear editorial point of view.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Publishing standard</h3>
+      <p class="note">
+        A professional site does not show planning notes to visitors. It shows finished ideas, clear headlines, and an editorial standard that matches the quality of the brand.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="contact.html">Discuss a partnership</a>
+        <a class="btn btn-secondary" href="services.html">Review services</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-shell">
     <div>
-      <div class="subtle">Content strategy</div>
-      <h2>Make the website work harder for your business.</h2>
+      <div class="subtle" style="color:rgba(255,255,255,.72)">Next step</div>
+      <h2>Use insights to support sales, partnerships, and credibility.</h2>
+      <p class="lead">
+        The right insights page helps VishvAI look informed, commercially serious, and close to the market. Publish fewer posts,
+        but make each one useful enough that a customer or partner could forward it internally.
+      </p>
+    </div>
+    <div class="cta-box">
+      <h3>Recommended publishing cadence</h3>
       <ul class="list">
-        <li>Publish 1 short insight post every two to four weeks.</li>
-        <li>Highlight technologies and market movements relevant to AI energy demand.</li>
-        <li>Avoid sounding like an investment newsletter; stay practical and infrastructure-focused.</li>
-        <li>Use the blog to attract both customers and potential energy partners.</li>
+        <li>Launch with 3 cornerstone articles.</li>
+        <li>Publish 1 practical market note each month.</li>
+        <li>Use article topics that directly support customer and partner conversations.</li>
       </ul>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="mailto:info@vishvai.org">Contact VishvAI</a>
+      </div>
     </div>
   </div>
 </section>
