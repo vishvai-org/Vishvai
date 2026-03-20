@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VishvAI | AI Infrastructure & Energy Partnerships</title>
+  <meta name="description" content="VishvAI helps operators, developers, and emerging energy companies turn AI infrastructure demand into practical partnerships, execution, and growth." />
+  <meta name="theme-color" content="#0f5132" />
+  <style>
+    :root {
+      --bg: #f5f8f2;
+      --surface: #ffffff;
+      --surface-alt: #eaf2e8;
+      --text: #163326;
+      --muted: #557264;
+      --line: #d7e5d9;
+      --brand: #0f5132;
+      --brand-2: #1d7a4c;
+      --accent: #d9f0d6;
+      --shadow: 0 18px 45px rgba(15, 81, 50, 0.08);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(245, 248, 242, 0.88);
+      border-bottom: 1px solid rgba(215, 229, 217, 0.8);
+    }
+
+    .nav-wrap {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.1rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: var(--shadow);
+      font-weight: 800;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible { color: var(--brand); }
+
+    .nav-cta {
+      padding: 0.85rem 1.1rem;
+      border-radius: 999px;
+      color: white !important;
+      background: var(--brand);
+    }
+
+    .hero {
+      padding: 4.75rem 0 2.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      color: var(--brand);
+      background: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { line-height: 1.05; letter-spacing: -0.04em; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 5vw, 4.75rem); max-width: 12ch; }
+    h2 { font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+
+    .hero p.lead {
+      font-size: 1.14rem;
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 1.15rem 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 50px;
+      padding: 0.95rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #f0f7ef, #e6f0e3);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(215, 229, 217, 0.95);
+      border-radius: 22px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-panel:last-child { margin-bottom: 0; }
+
+    .hero-panel small,
+    .kicker {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      color: var(--brand-2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .hero-list,
+    .check-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .hero-list li,
+    .check-list li { margin: 0.45rem 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.15rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .section {
+      padding: 2.5rem 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .grid-3,
+    .grid-4,
+    .grid-2 {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      height: 100%;
+    }
+
+    .card p,
+    .card li,
+    .muted { color: var(--muted); }
+
+    .pill-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      padding: 0.55rem 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .process-step {
+      position: relative;
+      padding-top: 3rem;
+    }
+
+    .step-badge {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.15rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--brand);
+      color: white;
+      font-weight: 800;
+    }
+
+    .cta-box {
+      padding: 2rem;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--brand), #0d3f28);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box p,
+    .cta-box li { color: rgba(255,255,255,0.86); }
+
+    .footer {
+      padding: 2.4rem 0 3rem;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .stats { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      h1 { max-width: none; }
+      .hero { padding-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark">V</span>
+        <span>VishvAI</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/focus.html">Focus Areas</a>
+        <a href="/mission.html">Mission</a>
+        <a href="/contact.html">Contact</a>
+        <a class="nav-cta" href="mailto:info@vishvai.org">Start a Conversation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI infrastructure • energy partnerships • execution</span>
+          <h1>Build AI infrastructure with energy strategy that can actually scale.</h1>
+          <p class="lead">
+            VishvAI helps infrastructure operators, developers, and emerging energy companies turn AI demand into real deployment opportunities, practical partnerships, and execution support.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:info@vishvai.org?subject=Partnership%20Inquiry">Start a Conversation</a>
+            <a class="btn btn-secondary" href="/services.html">Explore Services</a>
+          </div>
+          <div class="stats" aria-label="Key value points">
+            <div class="stat">
+              <strong>3</strong>
+              <span>core capabilities: advisory, partnerships, and execution</span>
+            </div>
+            <div class="stat">
+              <strong>2</strong>
+              <span>connected markets: AI infrastructure and intelligent energy</span>
+            </div>
+            <div class="stat">
+              <strong>1</strong>
+              <span>clear goal: move from market thesis to real-world implementation</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="How VishvAI helps">
+          <div class="hero-panel">
+            <small>Who we help</small>
+            <h3>Built for companies navigating fast infrastructure growth</h3>
+            <ul class="hero-list">
+              <li>AI infrastructure operators and developers</li>
+              <li>Energy technology companies seeking deployment partners</li>
+              <li>Teams that need execution support beyond strategy slides</li>
+            </ul>
+          </div>
+          <div class="hero-panel">
+            <small>What changes with VishvAI</small>
+            <ul class="hero-list">
+              <li>Sharper positioning around AI + energy demand</li>
+              <li>Better partnership pathways into real infrastructure environments</li>
+              <li>Practical execution support for complex delivery needs</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why VishvAI</span>
+          <h2>From market narrative to deployable advantage</h2>
+          <p>
+            AI growth is increasing pressure on power, resilience, energy readiness, and deployment speed. VishvAI is positioned to help organizations connect those challenges to actionable commercial and delivery pathways.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="kicker">Advisory</span>
+            <h3>Infrastructure strategy grounded in reality</h3>
+            <p>Focus on site readiness, energy implications, partner fit, and go-to-market decisions for AI-heavy infrastructure environments.</p>
+          </article>
+          <article class="card">
+            <span class="kicker">Partnerships</span>
+            <h3>Commercial pathways for emerging energy technologies</h3>
+            <p>Support relationship development with companies in storage, fuel cells, hydrogen, intelligent power systems, and related infrastructure categories.</p>
+          </article>
+          <article class="card">
+            <span class="kicker">Execution</span>
+            <h3>Delivery capability that goes beyond consulting</h3>
+            <p>Practical implementation support for engineering, coordination, offshore scaling, and execution-heavy infrastructure programs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services</span>
+          <h2>What VishvAI can do for you</h2>
+          <p>Frame services around outcomes, not just themes. Each offer should make it obvious who it is for, what problem it solves, and what progress it unlocks.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>AI Infrastructure Advisory</h3>
+            <p>For operators, developers, and teams evaluating AI-ready environments with high energy demand.</p>
+            <ul class="check-list">
+              <li>Market and positioning support</li>
+              <li>Infrastructure and energy-readiness framing</li>
+              <li>Partner mapping for growth and delivery</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Energy Technology Partnerships</h3>
+            <p>For emerging energy companies that need stronger commercial entry points into AI infrastructure and digital infrastructure programs.</p>
+            <ul class="check-list">
+              <li>Target-partner identification</li>
+              <li>Value proposition refinement</li>
+              <li>Strategic introductions and commercialization support</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Infrastructure Execution Capability</h3>
+            <p>For teams that need electrical engineering-aligned coordination and implementation support without positioning the work as generic staffing.</p>
+            <ul class="check-list">
+              <li>Execution planning</li>
+              <li>Delivery coordination</li>
+              <li>Infrastructure program support</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Global Scale Support</h3>
+            <p>For projects growing beyond a single team and requiring flexible offshore or extended delivery capacity.</p>
+            <ul class="check-list">
+              <li>Scalable support models</li>
+              <li>Software and infrastructure-aligned delivery</li>
+              <li>Cross-functional project extension capacity</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Focus areas</span>
+          <h2>Where the company is building depth</h2>
+          <p>These are the areas that should shape the site narrative, partnership strategy, and future content calendar.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card"><h3>AI data center energy systems</h3><p>Power readiness, resilient infrastructure, and energy-aware design for compute-intensive environments.</p></article>
+          <article class="card"><h3>Electrical engineering capability</h3><p>Execution support where power systems, coordination, and deployment quality matter.</p></article>
+          <article class="card"><h3>Innovative energy partnerships</h3><p>Commercial bridges for emerging technologies serving real infrastructure needs.</p></article>
+          <article class="card"><h3>Energy management pathways</h3><p>Expansion into optimization, operating intelligence, and infrastructure performance improvement.</p></article>
+        </div>
+        <div class="pill-row" aria-label="Additional areas">
+          <span class="pill">Global delivery models</span>
+          <span class="pill">Sustainable infrastructure</span>
+          <span class="pill">Hydrogen and fuel cells</span>
+          <span class="pill">Storage and resilience</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How to work together</span>
+          <h2>A simpler story for visitors and partners</h2>
+          <p>The current site talks about a promising market. The next step is to show how engagement begins and what a first conversation should produce.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card process-step">
+            <span class="step-badge">1</span>
+            <h3>Define the opportunity</h3>
+            <p>Clarify whether the need is strategic positioning, a partnership pathway, or infrastructure execution support.</p>
+          </article>
+          <article class="card process-step">
+            <span class="step-badge">2</span>
+            <h3>Map the right pathway</h3>
+            <p>Align the work to the relevant market, partner set, and delivery model rather than forcing a generic consulting process.</p>
+          </article>
+          <article class="card process-step">
+            <span class="step-badge">3</span>
+            <h3>Move toward implementation</h3>
+            <p>Turn the conversation into a practical next step: advisory scope, commercial partnership work, or execution planning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <span class="eyebrow" style="background: rgba(255,255,255,0.12); color: #fff;">Start here</span>
+          <h2>Need a sharper homepage than a generic thesis statement?</h2>
+          <p>
+            Use this page to quickly tell visitors what VishvAI does, who it serves, and why the company matters now. Then route serious inquiries to a focused conversation.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" style="background:#fff;color:var(--brand);" href="mailto:info@vishvai.org?subject=VishvAI%20Inquiry">Email VishvAI</a>
+            <a class="btn btn-secondary" style="border-color:rgba(255,255,255,0.3);color:#fff;" href="/about.html">Read the market thesis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div>
+        <strong>VishvAI</strong><br />
+        <span>AI Infrastructure Advisory • Energy Technology Partnerships • Infrastructure Execution</span>
+      </div>
+      <div class="footer-links">
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/focus.html">Focus Areas</a>
+        <a href="/mission.html">Mission</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 1rem;">© 2026 VishvAI</div>
+  </footer>
+</body>
+</html>
