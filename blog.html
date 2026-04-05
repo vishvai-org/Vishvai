@@ -1,204 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VishvAI | Insights</title>
-<meta name="description" content="Insights from VishvAI on AI infrastructure, power strategy, energy resilience, and the operating realities behind high-growth compute environments." />
-<link rel="stylesheet" href="styles.css" />
-<style>
-  .insight-hero{padding-bottom:64px}
-  .hero-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch;margin-top:30px}
-  .editor-note{padding:28px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .editor-note p + p{margin-top:14px}
-  .editor-note .subtle{margin-bottom:10px}
-  .editor-list{display:grid;gap:18px}
-  .editor-item{padding:22px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.82)}
-  .editor-item h3{font-size:22px;margin-bottom:8px}
-  .section-intro{max-width:760px}
-  .article-card{padding:30px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
-  .article-card .meta{font-size:12px;color:var(--green-600);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
-  .article-card h3{font-size:26px;margin:0}
-  .article-card p{font-size:17px}
-  .article-card .link{font-weight:700;color:var(--green-700)}
-  .pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
-  .pillar{padding:26px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .pillar p{font-size:16px}
-  .cta-band{background:linear-gradient(135deg,#1f6037 0%,#15472a 100%);color:#fff;border-top:1px solid rgba(255,255,255,.08);border-bottom:none}
-  .cta-band h2,.cta-band p,.cta-band li{color:#fff}
-  .cta-shell{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
-  .cta-box{padding:28px;border-radius:var(--radius);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-  .cta-box .btn-secondary{background:#fff}
-  @media (max-width:980px){
-    .hero-panel,.pillar-grid,.cta-shell{grid-template-columns:1fr}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights | VishvAI</title>
+  <meta name="description" content="Practical analysis on power, electrical engineering talent, and the energy technologies shaping AI infrastructure in 2026.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
 </head>
 <body>
 
 <nav>
-  <div class="container nav-container">
-    <a class="brand" href="index.html">VishvAI<small>AI Infrastructure • Energy Innovation</small></a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="focus.html">Focus Areas</a>
-      <a href="mission.html">Mission</a>
-      <a href="careers.html">Careers</a>
-      <a href="blog.html" class="active">Insights</a>
-      <a href="contact.html">Contact</a>
-    </div>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/index.html"><img src="/logo.svg" alt="VishvAI"></a>
+    <ul class="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/focus.html">Focus Areas</a></li>
+      <li><a href="/blog.html" class="active">Insights</a></li>
+      <li><a href="/careers.html">Careers</a></li>
+      <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+    </ul>
   </div>
 </nav>
 
-<header class="hero insight-hero">
-  <div class="container hero-inner">
-    <span class="kicker">Insights</span>
-    <h1>Clear thinking on the energy reality behind AI infrastructure.</h1>
-    <p class="lead">
-      VishvAI publishes practical perspectives on data center power, infrastructure readiness, energy partnerships,
-      and the operating decisions shaping the next generation of AI growth.
-    </p>
-
-    <div class="hero-panel">
-      <div class="image-card panel">
-        <img src="blog.svg" alt="Abstract illustration representing insight coverage across AI infrastructure and energy systems" />
-        <div class="content">
-          <h3>What readers should expect</h3>
-          <p>
-            Short, commercially useful analysis for operators, infrastructure teams, and energy innovators—focused on execution,
-            not hype.
-          </p>
-        </div>
-      </div>
-
-      <div class="editor-note">
-        <div class="subtle">Editorial focus</div>
-        <div class="editor-list">
-          <div class="editor-item">
-            <h3>Infrastructure-first</h3>
-            <p>Content should help buyers and partners understand practical power, execution, and deployment issues.</p>
-          </div>
-          <div class="editor-item">
-            <h3>Commercially relevant</h3>
-            <p>Every post should connect market change to real operating implications for data centers and infrastructure teams.</p>
-          </div>
-          <div class="editor-item">
-            <h3>Credible tone</h3>
-            <p>Keep the voice strategic and informed, but grounded in systems, projects, and decisions—not thought-leadership clichés.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="page-hero">
+  <div class="container">
+    <div class="section-eyebrow">Insights</div>
+    <h1>What's actually happening in AI infrastructure power.</h1>
+    <p>Short, commercially grounded analysis for operators, EPC contractors, and energy innovators. We write about the decisions shaping power at data center scale.</p>
   </div>
-</header>
+</div>
 
+<!-- FEATURED POST -->
 <section>
   <div class="container">
-    <div class="subtle">Featured perspectives</div>
-    <h2>Strong article concepts that make the site look established.</h2>
-    <p class="lead section-intro">
-      Replace placeholder blog language with a small set of high-quality cornerstone posts. Even three to five well-written
-      pieces will make the business feel more serious, informed, and partnership-ready.
-    </p>
-
-    <div class="grid-3">
-      <article class="article-card">
-        <div class="meta">Cornerstone article</div>
-        <h3>Why power availability is becoming the critical constraint on AI infrastructure growth</h3>
-        <p>Explain how grid limits, interconnection timelines, onsite generation options, and facility readiness now shape expansion decisions as much as compute demand does.</p>
-        <span class="link">Publish as flagship insight</span>
-      </article>
-      <article class="article-card">
-        <div class="meta">Operator perspective</div>
-        <h3>What data center teams should look for in electrical engineering execution partners</h3>
-        <p>Show that delivery capability affects commissioning quality, uptime confidence, schedule risk, and long-term infrastructure resilience.</p>
-        <span class="link">Useful for customer conversations</span>
-      </article>
-      <article class="article-card">
-        <div class="meta">Partnership perspective</div>
-        <h3>How emerging energy companies can become relevant to AI infrastructure buyers</h3>
-        <p>Frame what buyers actually need: reliability, integration fit, project credibility, and commercial practicality rather than technology claims alone.</p>
-        <span class="link">Useful for partner positioning</span>
-      </article>
+    <div class="section-eyebrow">Latest</div>
+    <div class="card" style="padding:40px;border-radius:16px;max-width:820px;">
+      <span class="post-tag" style="font-size:0.8rem;">Infrastructure · March 2026</span>
+      <h2 style="font-size:1.6rem;font-weight:800;line-height:1.25;margin:12px 0 16px;letter-spacing:-0.02em;">Why Power Availability Is Now the Critical Constraint on AI Infrastructure Growth</h2>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;">For the first several years of the AI infrastructure boom, the conversation was dominated by GPUs. Who could secure H100 allocation. How to build the networking fabric. Where to find cooling capacity. Power was assumed to be solvable — a procurement problem, not a strategic one.</p>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;">That assumption no longer holds. In 2025 and into 2026, power availability has become the primary constraint on where and how fast AI data centers can be built. Hyperscalers that can secure 100+ MW of committed power capacity with favorable interconnection timelines have a genuine competitive advantage — not just in cost, but in the ability to expand on the schedules their GPU procurement requires.</p>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;">The core problem is interconnection queues. In many of the most attractive markets — Northern Virginia, Phoenix, Dallas, the Pacific Northwest — the queue to get a new large load interconnected to the transmission grid now runs 18 to 36 months. A data center that breaks ground today may not see utility power for two to three years. That's not a planning footnote. It's a fundamental constraint on when a facility can go live.</p>
+      <h3 style="font-size:1.1rem;font-weight:700;margin:28px 0 10px;">What operators are doing about it</h3>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;">Three strategies have emerged in response, each with real engineering implications.</p>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;"><strong>On-site generation.</strong> The fastest-growing response to grid constraints is bypassing the grid entirely — or supplementing it — with on-site power. Natural gas generators remain the workhorse, but the economics of fuel cells (particularly solid oxide systems) are improving to the point where they're being evaluated seriously by operators who need large, reliable, low-emission baseload power that doesn't require a utility interconnection agreement. The 2026 Bloom Energy–Brookfield deal — $5 billion to supply fuel cell power to AI data centers — is the clearest signal yet that this is no longer a fringe option.</p>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;"><strong>Power purchase agreements and site selection driven by power.</strong> Operators are increasingly selecting sites based on power availability rather than land cost or proximity to demand. Eastern Washington and Oregon — with access to Columbia River hydropower — have become priority targets specifically because power is accessible, affordable, and low-carbon. This is reshaping where data centers get built, sometimes dramatically.</p>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;"><strong>Phased energization.</strong> Some operators are sequencing construction around available power — building and commissioning in phases timed to utility interconnection milestones. This requires sophisticated electrical engineering and commissioning planning: the facility needs to operate safely and efficiently at partial capacity, with the electrical architecture designed from the outset for phased energization.</p>
+      <h3 style="font-size:1.1rem;font-weight:700;margin:28px 0 10px;">The engineering implication</h3>
+      <p style="color:var(--slate-mid);line-height:1.8;margin-bottom:16px;">All three of these strategies require electrical engineers who understand the full power systems picture — not just inside the fence, but the interface with the utility, the protection and control systems, the generator and storage integration, and the commissioning sequencing. These are not generalist electrical engineering skills. They're developed over years of hands-on work in high-stakes power environments.</p>
+      <p style="color:var(--slate-mid);line-height:1.8;">The talent shortage at this specific intersection — power systems engineers who understand data center environments — is not incidental. It's structural. Universities don't train specifically for it. The experience pipeline is thin. And demand has nearly tripled in three years. For operators trying to execute on aggressive construction schedules, finding and retaining this engineering capability is as strategic as securing the power itself.</p>
+      <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);font-size:0.875rem;color:var(--slate-light);">VishvAI · March 2026 · <a href="/contact.html">Discuss this topic →</a></div>
     </div>
   </div>
 </section>
 
+<!-- POST GRID -->
 <section class="alt">
   <div class="container">
-    <div class="subtle">Content pillars</div>
-    <h2>Build the insights page around three recurring themes.</h2>
-    <div class="pillar-grid">
-      <div class="pillar">
-        <div class="badge">AI Infrastructure</div>
-        <h3>Power and facility readiness</h3>
-        <p>Cover utility constraints, backup systems, commissioning, electrical design, energy resilience, and how infrastructure teams make deployment decisions.</p>
+    <div class="section-eyebrow">More Insights</div>
+    <h2 class="section-title" style="margin-bottom:36px;">Recent analysis.</h2>
+    <div class="post-grid">
+
+      <!-- POST 2 -->
+      <div class="post-card">
+        <div class="post-card-header"></div>
+        <div class="post-card-body">
+          <span class="post-tag">Talent · February 2026</span>
+          <h3>The High-Voltage Engineer Shortage Nobody Is Talking About</h3>
+          <p>Demand for power systems and HV electrical engineers in data center environments has nearly tripled since 2022. The engineering pipeline hasn't kept pace. Here's what the gap looks like in practice — and what operators can do about it.</p>
+          <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:4px;">
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;">The job titles at the top of data center operators' unfilled lists in 2026 share a common thread: they all require deep knowledge of power systems at medium voltage and above. These are engineers who can design and commission 15kV switchgear, specify and test protective relay systems, and manage the energization of large, complex electrical infrastructure without incident.</p>
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;margin-top:12px;">The supply of engineers with this background is growing slowly. It's built on apprenticeship, project experience, and years working in utility, industrial, or large-facility environments where these systems are the norm. You can't accelerate it significantly by hiring more EE graduates — the hands-on experience required takes time that can't be compressed.</p>
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;margin-top:12px;">For data center operators, this creates a specific strategic challenge: the engineers they need most are in the shortest supply, and the competition for them — from utilities, industrial firms, EPC contractors, and other operators — is intensifying at exactly the moment when AI infrastructure build-out is accelerating.</p>
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;margin-top:12px;">The operators doing this best aren't waiting for a job posting to convert. They're building relationships with engineers before specific roles open, working with talent partners who maintain active networks in this niche, and structuring engagement models (contract-to-hire, project-based, retainer) that can absorb the variability of an infrastructure build schedule.</p>
+          </div>
+          <div class="post-meta" style="margin-top:20px;">
+            <span>VishvAI · February 2026</span>
+            <a href="/contact.html" class="read-more">Discuss →</a>
+          </div>
+        </div>
       </div>
-      <div class="pillar">
-        <div class="badge">Execution</div>
-        <h3>Engineering capability and delivery</h3>
-        <p>Write about talent, project execution, implementation challenges, and the operational details that separate credible infrastructure support from generic staffing.</p>
+
+      <!-- POST 3 -->
+      <div class="post-card">
+        <div class="post-card-header"></div>
+        <div class="post-card-body">
+          <span class="post-tag">Energy · January 2026</span>
+          <h3>Fuel Cells Are Entering the Data Center. What Operators Need to Know.</h3>
+          <p>The Bloom Energy–Brookfield $5B deal confirmed that fuel cells are a serious option for AI data center power. But deployment is an engineering problem, not just a procurement decision — and most operators aren't ready for that conversation.</p>
+          <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:4px;">
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;">Fuel cells — particularly solid oxide systems like those Bloom Energy manufactures — offer some genuinely attractive characteristics for data center applications. They operate at high efficiency, produce minimal emissions, can run on natural gas or hydrogen, and don't require a utility interconnection agreement for the generation itself. For operators in constrained grid markets, that last point is increasingly significant.</p>
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;margin-top:12px;">But fuel cells are not a drop-in power source. Integrating a multi-megawatt fuel cell array into a data center electrical architecture requires careful engineering of the interconnection, protection systems, synchronization with backup generation, and interface with the facility's electrical distribution. The technology side of this is maturing fast. The integration engineering side is still catching up.</p>
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;margin-top:12px;">For operators evaluating fuel cells, the questions that matter most are not about the fuel cell itself — they're about what commissioning looks like, how protection relay coordination works with the on-site system, how the facility operates during a fuel cell maintenance window, and what the interface with any utility interconnection looks like if grid power is still part of the design.</p>
+            <p style="font-size:0.875rem;color:var(--slate-mid);line-height:1.75;margin-top:12px;">These are electrical engineering questions. The operators who engage fuel cell suppliers with engineers in the room — not just procurement and facilities leadership — will get to deployment faster and with fewer surprises.</p>
+          </div>
+          <div class="post-meta" style="margin-top:20px;">
+            <span>VishvAI · January 2026</span>
+            <a href="/contact.html" class="read-more">Discuss →</a>
+          </div>
+        </div>
       </div>
-      <div class="pillar">
-        <div class="badge">Partnerships</div>
-        <h3>Energy technologies entering the market</h3>
-        <p>Highlight technologies only when they are relevant to deployment realities such as distributed generation, storage, resilience, and cost-effective scaling.</p>
-      </div>
+
     </div>
   </div>
 </section>
 
-<section>
-  <div class="container split">
-    <div>
-      <div class="subtle">What to remove</div>
-      <h2>Eliminate every sign that the page is still in workshop mode.</h2>
-      <ul class="list">
-        <li>Remove labels like “Future article,” “How to use this page strategically,” and “Content strategy.”</li>
-        <li>Remove company name-dropping unless it directly supports a real analysis piece.</li>
-        <li>Do not explain what the blog is supposed to do for the business; make the page itself demonstrate it.</li>
-        <li>Replace internal planning language with article titles, summaries, and a clear editorial point of view.</li>
-      </ul>
+<div class="cta-band">
+  <h2>Want to discuss any of these topics?</h2>
+  <p>We're happy to talk through power systems challenges, talent needs, or energy technology questions with operators and engineering leaders — no sales pitch required.</p>
+  <a href="/contact.html" class="btn btn-outline">Start a Conversation</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/logo.svg" alt="VishvAI" style="height:30px;filter:brightness(0) invert(1);opacity:0.85">
+      <p>Electrical engineering talent and energy partnerships for AI infrastructure. Based in Redmond, WA.</p>
     </div>
-    <div class="panel">
-      <h3>Publishing standard</h3>
-      <p class="note">
-        A professional site does not show planning notes to visitors. It shows finished ideas, clear headlines, and an editorial standard that matches the quality of the brand.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="contact.html">Discuss a partnership</a>
-        <a class="btn btn-secondary" href="services.html">Review services</a>
-      </div>
+    <div class="footer-links">
+      <a href="/about.html">About</a>
+      <a href="/services.html">Services</a>
+      <a href="/focus.html">Focus Areas</a>
+      <a href="/blog.html">Insights</a>
+      <a href="/careers.html">Careers</a>
+      <a href="/contact.html">Contact</a>
     </div>
   </div>
-</section>
-
-<section class="cta-band">
-  <div class="container cta-shell">
-    <div>
-      <div class="subtle" style="color:rgba(255,255,255,.72)">Next step</div>
-      <h2>Use insights to support sales, partnerships, and credibility.</h2>
-      <p class="lead">
-        The right insights page helps VishvAI look informed, commercially serious, and close to the market. Publish fewer posts,
-        but make each one useful enough that a customer or partner could forward it internally.
-      </p>
-    </div>
-    <div class="cta-box">
-      <h3>Recommended publishing cadence</h3>
-      <ul class="list">
-        <li>Launch with 3 cornerstone articles.</li>
-        <li>Publish 1 practical market note each month.</li>
-        <li>Use article topics that directly support customer and partner conversations.</li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn btn-secondary" href="mailto:info@vishvai.org">Contact VishvAI</a>
-      </div>
-    </div>
+  <div class="footer-bottom">
+    <span>© 2026 VishvAI Inc. Redmond, Washington.</span>
+    <span><a href="mailto:info@vishvai.org" style="color:#64748B">info@vishvai.org</a></span>
   </div>
-</section>
-
-<footer class="footer">© 2026 VishvAI</footer>
+</footer>
 </body>
 </html>
