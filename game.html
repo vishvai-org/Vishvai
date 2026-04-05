@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Your Data Center — VishvAI</title>
+  <meta name="description" content="Build your AI data center power stack. Balance carbon, cost, and uptime in this interactive energy simulator from VishvAI.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <style>
+    /* ── Game-specific styles ─────────────────────────────── */
+    .game-hero {
+      background: var(--navy);
+      padding: 120px 0 60px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .game-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,194,168,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,194,168,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .game-hero .container { position: relative; z-index: 1; }
+    .game-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 54px);
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .game-hero h1 em { color: var(--teal); font-style: normal; }
+    .game-hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ── Game shell ───────────────────────────────────────── */
+    .game-shell {
+      max-width: 1080px;
+      margin: -40px auto 80px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+    .game-card {
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 24px 80px rgba(10,37,64,0.18);
+      overflow: hidden;
+    }
+
+    /* ── Scenario bar ─────────────────────────────────────── */
+    .scenario-bar {
+      background: var(--mist);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .scenario-bar__label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--slate);
+      flex-shrink: 0;
+    }
+    .scenario-btn {
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .scenario-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .scenario-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    /* ── Main game grid ───────────────────────────────────── */
+    .game-body {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      min-height: 520px;
+    }
+
+    /* ── Sliders panel ────────────────────────────────────── */
+    .sliders-panel {
+      padding: 32px 28px;
+      border-right: 1px solid var(--border);
+    }
+    .sliders-panel h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      margin-bottom: 24px;
+      font-family: var(--font-body);
+    }
+    .power-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding: 12px 16px;
+      background: var(--mist);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .power-total-bar span { font-size: 13px; color: var(--slate); }
+    .power-total-bar strong { font-size: 15px; color: var(--navy); font-weight: 700; }
+    #totalMW { font-family: var(--font-display); font-size: 22px; color: var(--navy); }
+    #totalMW.over { color: #e53e3e; }
+    #totalMW.ok { color: #38a169; }
+
+    /* Source row */
+    .source-row {
+      margin-bottom: 20px;
+    }
+    .source-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .source-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .source-icon { font-size: 18px; }
+    .source-mw {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      min-width: 52px;
+      text-align: right;
+    }
+    .source-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .tag--green { background: #e6f7f1; color: #276749; }
+    .tag--amber { background: #fef3cd; color: #744210; }
+    .tag--red   { background: #fee2e2; color: #742a2a; }
+    .tag--blue  { background: #ebf4ff; color: #2b6cb0; }
+
+    /* Custom range slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--teal);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+    input[type=range].grid-slider   { accent-color: #5A7A99; }
+    input[type=range].fuel-slider   { accent-color: #00C2A8; }
+    input[type=range].solar-slider  { accent-color: #F6AD55; }
+    input[type=range].hydro-slider  { accent-color: #63B3ED; }
+    input[type=range].battery-slider{ accent-color: #9F7AEA; }
+
+    /* ── Score panel ──────────────────────────────────────── */
+    .score-panel {
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .score-panel h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-family: var(--font-body);
+    }
+
+    /* Gauge */
+    .gauge-wrap {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .gauge-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+    .gauge-ring {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 8px;
+    }
+    .gauge-ring svg { transform: rotate(-90deg); }
+    .gauge-ring__bg { fill: none; stroke: var(--border); stroke-width: 10; }
+    .gauge-ring__fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease; }
+    .gauge-score {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-score__num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--navy);
+    }
+    .gauge-score__unit { font-size: 11px; color: var(--slate); margin-top: 2px; }
+
+    /* Metric rows */
+    .metric {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric:last-of-type { border-bottom: none; }
+    .metric__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .metric__name { font-size: 13px; color: var(--slate); }
+    .metric__val { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .metric__bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .metric__bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.4s ease, background 0.4s ease;
+    }
+
+    /* Verdict badge */
+    .verdict {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .verdict--great  { background: #e6f7f1; color: #276749; border: 1px solid #9ae6b4; }
+    .verdict--good   { background: #ebf4ff; color: #2b6cb0; border: 1px solid #90cdf4; }
+    .verdict--ok     { background: #fef3cd; color: #744210; border: 1px solid #fbd38d; }
+    .verdict--poor   { background: #fee2e2; color: #742a2a; border: 1px solid #fc8181; }
+
+    /* Share / CTA strip */
+    .game-footer {
+      padding: 20px 28px;
+      background: var(--mist);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .game-footer p { font-size: 13px; color: var(--slate); }
+    .game-footer p strong { color: var(--navy); }
+    .reset-btn {
+      padding: 8px 18px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .reset-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Stacked bar */
+    .stack-bar {
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0 20px;
+      background: var(--border);
+    }
+    .stack-seg { height: 100%; transition: width 0.4s ease; }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .game-body { grid-template-columns: 1fr; }
+      .sliders-panel { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="logo.svg" alt="VishvAI"></a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="focus.html">Focus Areas</a>
+        <a href="mission.html">Mission</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Insights</a>
+        <a href="contact.html" class="nav__cta">Contact Us</a>
+      </div>
+      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="game-hero">
+    <div class="container">
+      <div class="section-label" style="justify-content: center; display: flex;">Interactive Simulator</div>
+      <h1>Power Your <em>Data Center</em></h1>
+      <p>Mix energy sources to hit 100MW. Balance carbon emissions, uptime reliability, and cost. The same tradeoffs real operators face — every day.</p>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div class="game-shell">
+    <div class="game-card">
+
+      <!-- Scenario picker -->
+      <div class="scenario-bar">
+        <span class="scenario-bar__label">Scenario:</span>
+        <button class="scenario-btn active" onclick="loadScenario('greenfield')">Greenfield Campus</button>
+        <button class="scenario-btn" onclick="loadScenario('retrofit')">Retrofit Colo</button>
+        <button class="scenario-btn" onclick="loadScenario('offgrid')">Off-Grid AI Campus</button>
+        <button class="scenario-btn" onclick="loadScenario('crisis')">Grid Constrained</button>
+      </div>
+
+      <div class="game-body">
+
+        <!-- LEFT: Sliders -->
+        <div class="sliders-panel">
+          <h3>Energy Mix — drag to allocate megawatts</h3>
+
+          <div class="power-total-bar">
+            <span>Total allocated</span>
+            <div>
+              <span id="totalMW" class="ok">0</span>
+              <strong style="font-size:15px; color: var(--slate);"> / 100 MW</strong>
+            </div>
+          </div>
+
+          <!-- Stacked bar -->
+          <div class="stack-bar">
+            <div class="stack-seg" id="seg-grid"   style="background:#5A7A99;"></div>
+            <div class="stack-seg" id="seg-fuel"   style="background:#00C2A8;"></div>
+            <div class="stack-seg" id="seg-solar"  style="background:#F6AD55;"></div>
+            <div class="stack-seg" id="seg-hydro"  style="background:#63B3ED;"></div>
+            <div class="stack-seg" id="seg-battery"style="background:#9F7AEA;"></div>
+          </div>
+
+          <!-- Source: Grid -->
+          <div class="source-row">
+            <div class="source-header">
+              <div class="source-name"><span class="source-icon">🔌</span> Utility Grid</div>
+              <div class="source-mw"><span id="val-grid">0</span> MW</div>
+            </div>
+            <div class="source-tags">
+              <span class="tag tag--amber">Moderate Carbon</span>
+              <span class="tag tag--green">Low Cost</span>
+              <span class="tag tag--red">Queue Risk</span>
+            </div>
+            <input type="range" class="grid-slider" id="sl-grid" min="0" max="100" value="0" oninput="update()">
+          </div>
+
+          <!-- Source: Fuel Cells -->
+          <div class="source-row">
+            <div class="source-header">
+              <div class="source-name"><span class="source-icon">⚡</span> Fuel Cells</div>
+              <div class="source-mw"><span id="val-fuel">0</span> MW</div>
+            </div>
+            <div class="source-tags">
+              <span class="tag tag--green">Low Carbon</span>
+              <span class="tag tag--green">High Uptime</span>
+              <span class="tag tag--amber">Med Cost</span>
+            </div>
+            <input type="range" class="fuel-slider" id="sl-fuel" min="0" max="100" value="0" oninput="update()">
+          </div>
+
+          <!-- Source: Solar -->
+          <div class="source-row">
+            <div class="source-header">
+              <div class="source-name"><span class="source-icon">☀️</span> Solar PV</div>
+              <div class="source-mw"><span id="val-solar">0</span> MW</div>
+            </div>
+            <div class="source-tags">
+              <span class="tag tag--green">Zero Carbon</span>
+              <span class="tag tag--green">Low Cost</span>
+              <span class="tag tag--red">Intermittent</span>
+            </div>
+            <input type="range" class="solar-slider" id="sl-solar" min="0" max="100" value="0" oninput="update()">
+          </div>
+
+          <!-- Source: Hydrogen -->
+          <div class="source-row">
+            <div class="source-header">
+              <div class="source-name"><span class="source-icon">💧</span> Green Hydrogen</div>
+              <div class="source-mw"><span id="val-hydro">0</span> MW</div>
+            </div>
+            <div class="source-tags">
+              <span class="tag tag--green">Zero Carbon</span>
+              <span class="tag tag--blue">Storage Capable</span>
+              <span class="tag tag--amber">High Cost</span>
+            </div>
+            <input type="range" class="hydro-slider" id="sl-hydro" min="0" max="100" value="0" oninput="update()">
+          </div>
+
+          <!-- Source: Battery -->
+          <div class="source-row">
+            <div class="source-header">
+              <div class="source-name"><span class="source-icon">🔋</span> Battery Storage</div>
+              <div class="source-mw"><span id="val-battery">0</span> MW</div>
+            </div>
+            <div class="source-tags">
+              <span class="tag tag--green">Zero Carbon</span>
+              <span class="tag tag--blue">Grid Firming</span>
+              <span class="tag tag--amber">Med Cost</span>
+            </div>
+            <input type="range" class="battery-slider" id="sl-battery" min="0" max="100" value="0" oninput="update()">
+          </div>
+        </div>
+
+        <!-- RIGHT: Scores -->
+        <div class="score-panel">
+          <h3>Your Power Score</h3>
+
+          <!-- Overall gauge -->
+          <div class="gauge-wrap">
+            <div class="gauge-label">Overall Score</div>
+            <div class="gauge-ring">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle class="gauge-ring__bg" cx="60" cy="60" r="50"/>
+                <circle class="gauge-ring__fill" id="gauge-fill" cx="60" cy="60" r="50"
+                  stroke-dasharray="314"
+                  stroke-dashoffset="314"
+                  stroke="#00C2A8"/>
+              </svg>
+              <div class="gauge-score">
+                <div class="gauge-score__num" id="overall-score">0</div>
+                <div class="gauge-score__unit">/ 100</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="metric">
+            <div class="metric__header">
+              <span class="metric__name">🌱 Carbon Score</span>
+              <span class="metric__val" id="m-carbon">—</span>
+            </div>
+            <div class="metric__bar"><div class="metric__bar-fill" id="b-carbon" style="width:0%; background:#38a169;"></div></div>
+          </div>
+
+          <div class="metric">
+            <div class="metric__header">
+              <span class="metric__name">⬆️ Uptime Reliability</span>
+              <span class="metric__val" id="m-uptime">—</span>
+            </div>
+            <div class="metric__bar"><div class="metric__bar-fill" id="b-uptime" style="width:0%; background:#3182ce;"></div></div>
+          </div>
+
+          <div class="metric">
+            <div class="metric__header">
+              <span class="metric__name">💰 Cost Efficiency</span>
+              <span class="metric__val" id="m-cost">—</span>
+            </div>
+            <div class="metric__bar"><div class="metric__bar-fill" id="b-cost" style="width:0%; background:#d69e2e;"></div></div>
+          </div>
+
+          <div class="metric">
+            <div class="metric__header">
+              <span class="metric__name">🏗️ Grid Independence</span>
+              <span class="metric__val" id="m-indep">—</span>
+            </div>
+            <div class="metric__bar"><div class="metric__bar-fill" id="b-indep" style="width:0%; background:#805ad5;"></div></div>
+          </div>
+
+          <!-- Verdict -->
+          <div class="verdict verdict--ok" id="verdict">
+            Allocate 100 MW to see your score
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="game-footer">
+        <p id="footer-tip">💡 <strong>Tip:</strong> Fuel cells + battery storage is the fastest path to grid independence in 2026.</p>
+        <button class="reset-btn" onclick="reset()">↺ Reset</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EXPLAINER -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 900px; margin: 0 auto;">
+        <div style="background: var(--mist); border-radius: 4px; padding: 32px;">
+          <div class="section-label">Why This Matters</div>
+          <h3 style="margin-bottom: 12px;">Real operators face these tradeoffs daily</h3>
+          <p style="font-size: 15px; color: var(--slate); line-height: 1.7;">Grid interconnection queues in major US markets now stretch 4–7 years. Operators building AI data centers can't wait. On-site generation, fuel cells, and storage are moving from backup roles to primary power supply — and the electrical engineers who can design and commission these hybrid systems are the rarest talent in infrastructure.</p>
+        </div>
+        <div style="background: var(--navy); border-radius: 4px; padding: 32px; color: white;">
+          <div class="section-label">VishvAI Can Help</div>
+          <h3 style="color: white; margin-bottom: 12px;">We find the engineers who make it work</h3>
+          <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 20px;">Whether you're commissioning a fuel cell installation, retrofitting a colo for higher power density, or building a new AI campus from scratch — the execution depends on who your electrical engineers are.</p>
+          <a href="contact.html" class="btn btn--primary" style="padding: 10px 20px; font-size: 13px;">Talk to VishvAI</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="logo.svg" alt="VishvAI" style="height: 32px;">
+          <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="blog.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Engineering Talent</a></li>
+            <li><a href="services.html">EPC Support</a></li>
+            <li><a href="services.html">Energy Partnerships</a></li>
+            <li><a href="focus.html">Focus Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Join the Network</a></li>
+            <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+            <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 VishvAI Inc. · Redmond, Washington</span>
+        <span>Built for the AI infrastructure era</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // ── Scenarios ────────────────────────────────────────────────
+  const SCENARIOS = {
+    greenfield: {
+      name: 'Greenfield Campus',
+      description: 'Building from scratch. No grid constraint yet. Optimize for long-term cost and carbon.',
+      weights: { carbon: 0.3, uptime: 0.35, cost: 0.25, indep: 0.1 },
+      tips: ['💡 Tip: Greenfield gives you flexibility — design for 99.999% uptime from day one.',
+             '💡 Tip: A fuel cell + battery combination can get you to 5 nines reliability.',
+             '💡 Tip: Solar is cheap but intermittent — always pair it with storage.']
+    },
+    retrofit: {
+      name: 'Retrofit Colo',
+      description: 'Existing facility. Power density increasing. Grid is fixed — you need to supplement.',
+      weights: { carbon: 0.2, uptime: 0.4, cost: 0.3, indep: 0.1 },
+      tips: ['💡 Tip: Retrofit scenarios prioritize uptime above all — existing tenants can\'t tolerate outages.',
+             '💡 Tip: Battery storage is fastest to deploy for supplemental capacity.',
+             '💡 Tip: Fuel cells are ideal for on-site primary power when grid capacity is maxed out.']
+    },
+    offgrid: {
+      name: 'Off-Grid AI Campus',
+      description: 'Remote location. No utility access. 100% on-site generation required.',
+      weights: { carbon: 0.25, uptime: 0.3, cost: 0.15, indep: 0.3 },
+      tips: ['💡 Tip: Off-grid means grid independence is your primary constraint — weight it accordingly.',
+             '💡 Tip: Hydrogen storage bridges the intermittency gap for solar in remote sites.',
+             '💡 Tip: Fuel cells are the backbone of serious off-grid data center power.']
+    },
+    crisis: {
+      name: 'Grid Constrained',
+      description: 'Interconnection queue: 6 years. You need power now. Minimize grid dependency.',
+      weights: { carbon: 0.15, uptime: 0.35, cost: 0.15, indep: 0.35 },
+      tips: ['💡 Tip: Grid constrained? On-site generation isn\'t a nice-to-have — it\'s the only path forward.',
+             '💡 Tip: Bloom Energy\'s fuel cells are already deployed at hyperscale for exactly this reason.',
+             '💡 Tip: Battery + fuel cell gives you dispatchable power without any grid interconnection.']
+    }
+  };
+
+  // ── Source properties ────────────────────────────────────────
+  // carbon (0=dirty, 100=clean), uptime, cost (100=cheap), indep
+  const SOURCES = {
+    grid:    { carbon: 35, uptime: 80, cost: 90, indep: 0   },
+    fuel:    { carbon: 78, uptime: 95, cost: 55, indep: 100  },
+    solar:   { carbon: 98, uptime: 45, cost: 85, indep: 80   },
+    hydro:   { carbon: 98, uptime: 85, cost: 30, indep: 100  },
+    battery: { carbon: 90, uptime: 92, cost: 55, indep: 90   }
+  };
+
+  let currentScenario = 'greenfield';
+  let tipIndex = 0;
+
+  function getValues() {
+    return {
+      grid:    +document.getElementById('sl-grid').value,
+      fuel:    +document.getElementById('sl-fuel').value,
+      solar:   +document.getElementById('sl-solar').value,
+      hydro:   +document.getElementById('sl-hydro').value,
+      battery: +document.getElementById('sl-battery').value
+    };
+  }
+
+  function update() {
+    const v = getValues();
+    const total = v.grid + v.fuel + v.solar + v.hydro + v.battery;
+
+    // Update value labels
+    ['grid','fuel','solar','hydro','battery'].forEach(k => {
+      document.getElementById('val-'+k).textContent = v[k];
+      const pct = total > 0 ? (v[k]/total*100).toFixed(1) : 0;
+      document.getElementById('seg-'+k).style.width = pct + '%';
+    });
+
+    // Total MW indicator
+    const totalEl = document.getElementById('totalMW');
+    totalEl.textContent = total;
+    totalEl.className = total === 100 ? 'ok' : total > 100 ? 'over' : '';
+
+    if (total === 0) {
+      ['carbon','uptime','cost','indep'].forEach(m => {
+        document.getElementById('m-'+m).textContent = '—';
+        document.getElementById('b-'+m).style.width = '0%';
+      });
+      document.getElementById('overall-score').textContent = '0';
+      document.getElementById('gauge-fill').style.strokeDashoffset = '314';
+      document.getElementById('verdict').className = 'verdict verdict--ok';
+      document.getElementById('verdict').textContent = 'Allocate 100 MW to see your score';
+      return;
+    }
+
+    // Weighted average per metric
+    const metrics = { carbon: 0, uptime: 0, cost: 0, indep: 0 };
+    ['grid','fuel','solar','hydro','battery'].forEach(k => {
+      if (total > 0) {
+        const w = v[k] / total;
+        Object.keys(metrics).forEach(m => metrics[m] += SOURCES[k][m] * w);
+      }
+    });
+
+    // Penalty: if total != 100, dock overall score
+    const completionBonus = total === 100 ? 1 : (total / 100) * 0.7;
+
+    // Scenario weights
+    const W = SCENARIOS[currentScenario].weights;
+    const weighted = (metrics.carbon * W.carbon + metrics.uptime * W.uptime + metrics.cost * W.cost + metrics.indep * W.indep);
+    const overall = Math.round(weighted * completionBonus);
+
+    // Render metrics
+    const colors = { carbon: '#38a169', uptime: '#3182ce', cost: '#d69e2e', indep: '#805ad5' };
+    Object.keys(metrics).forEach(m => {
+      const val = Math.round(metrics[m]);
+      document.getElementById('m-'+m).textContent = val + '/100';
+      const bar = document.getElementById('b-'+m);
+      bar.style.width = val + '%';
+      bar.style.background = colors[m];
+    });
+
+    // Gauge
+    document.getElementById('overall-score').textContent = overall;
+    const circumference = 314;
+    const offset = circumference - (overall / 100) * circumference;
+    const fill = document.getElementById('gauge-fill');
+    fill.style.strokeDashoffset = offset;
+    fill.style.stroke = overall >= 75 ? '#00C2A8' : overall >= 50 ? '#F6AD55' : '#e53e3e';
+
+    // Verdict
+    const vEl = document.getElementById('verdict');
+    if (total !== 100) {
+      vEl.className = 'verdict verdict--ok';
+      vEl.textContent = `You've allocated ${total} MW. Reach exactly 100 MW to get your final score.`;
+    } else if (overall >= 78) {
+      vEl.className = 'verdict verdict--great';
+      vEl.textContent = '🌟 Excellent mix. Resilient, clean, and viable at scale. A serious operator would approve.';
+    } else if (overall >= 62) {
+      vEl.className = 'verdict verdict--good';
+      vEl.textContent = '✅ Solid stack. Good reliability — room to improve carbon or cost efficiency.';
+    } else if (overall >= 45) {
+      vEl.className = 'verdict verdict--ok';
+      vEl.textContent = '⚠️ Workable but exposed. This mix has real risks — grid dependency or intermittency gaps.';
+    } else {
+      vEl.className = 'verdict verdict--poor';
+      vEl.textContent = '❌ High risk stack. Carbon exposure, uptime gaps, or grid dependency will cause problems at scale.';
+    }
+
+    // Rotate tips
+    const tips = SCENARIOS[currentScenario].tips;
+    document.getElementById('footer-tip').innerHTML = tips[tipIndex % tips.length];
+    tipIndex++;
+  }
+
+  function loadScenario(key) {
+    currentScenario = key;
+    tipIndex = 0;
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Preset values per scenario
+    const presets = {
+      greenfield: { grid: 40, fuel: 30, solar: 20, hydro: 0, battery: 10 },
+      retrofit:   { grid: 60, fuel: 20, solar: 0,  hydro: 0, battery: 20 },
+      offgrid:    { grid: 0,  fuel: 50, solar: 30, hydro: 10, battery: 10 },
+      crisis:     { grid: 10, fuel: 50, solar: 15, hydro: 10, battery: 15 }
+    };
+
+    const p = presets[key];
+    Object.keys(p).forEach(k => {
+      document.getElementById('sl-'+k).value = p[k];
+    });
+
+    update();
+  }
+
+  function reset() {
+    ['grid','fuel','solar','hydro','battery'].forEach(k => {
+      document.getElementById('sl-'+k).value = 0;
+    });
+    update();
+  }
+
+  // Init
+  update();
+  </script>
+
+</body>
+</html>
