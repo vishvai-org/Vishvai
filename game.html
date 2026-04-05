@@ -377,10 +377,10 @@
       <!-- Scenario picker -->
       <div class="scenario-bar">
         <span class="scenario-bar__label">Scenario:</span>
-        <button class="scenario-btn active" onclick="loadScenario('greenfield')">Greenfield Campus</button>
-        <button class="scenario-btn" onclick="loadScenario('retrofit')">Retrofit Colo</button>
-        <button class="scenario-btn" onclick="loadScenario('offgrid')">Off-Grid AI Campus</button>
-        <button class="scenario-btn" onclick="loadScenario('crisis')">Grid Constrained</button>
+        <button class="scenario-btn active" onclick="loadScenario('greenfield', this)">Greenfield Campus</button>
+        <button class="scenario-btn" onclick="loadScenario('retrofit', this)">Retrofit Colo</button>
+        <button class="scenario-btn" onclick="loadScenario('offgrid', this)">Off-Grid AI Campus</button>
+        <button class="scenario-btn" onclick="loadScenario('crisis', this)">Grid Constrained</button>
       </div>
 
       <div class="game-body">
@@ -756,11 +756,11 @@
     tipIndex++;
   }
 
-  function loadScenario(key) {
+  function loadScenario(key, btnEl) {
     currentScenario = key;
     tipIndex = 0;
     document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
+    if (btnEl) btnEl.classList.add('active');
 
     // Preset values per scenario
     const presets = {
@@ -787,6 +787,26 @@
 
   // Init
   update();
+  </script>
+
+
+  <script>
+    (function () {
+      const toggle = document.querySelector('.nav__toggle');
+      const links = document.querySelector('.nav__links');
+      if (toggle && links) {
+        toggle.addEventListener('click', function () {
+          links.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', links.classList.contains('is-open') ? 'true' : 'false');
+        });
+        links.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            links.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    })();
   </script>
 
 </body>
