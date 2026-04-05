@@ -1,68 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VishvAI | Contact</title>
-<link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - VishvAI</title>
+  <meta name="description" content="Contact VishvAI to discuss electrical engineering talent needs, energy partnerships, or joining our talent network. Based in Redmond, WA.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <style>
+    .contact-hero {
+      background: var(--navy);
+      padding: 130px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 30%, rgba(0,194,168,0.1) 0%, transparent 60%);
+    }
+    .contact-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,194,168,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,194,168,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+    .contact-hero__top {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 64px;
+    }
+    .contact-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.08;
+      max-width: 620px;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .contact-hero h1 em { color: var(--teal); font-style: normal; }
+    .contact-hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.62);
+      max-width: 480px;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+    .contact-cards {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.03);
+      padding: 32px 28px;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+    .contact-card:hover { background: rgba(0,194,168,0.07); }
+    .contact-card__icon { font-size: 24px; margin-bottom: 14px; }
+    .contact-card__label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+    }
+    .contact-card__value { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .contact-card__sub { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    .form-section { padding: 80px 0 100px; background: var(--white); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .form-info__heading {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 700; color: var(--navy);
+      line-height: 1.15; margin-bottom: 20px;
+    }
+    .form-info p { font-size: 16px; color: var(--slate); line-height: 1.75; margin-bottom: 36px; }
+
+    .intent-list { display: flex; flex-direction: column; gap: 12px; }
+    .intent-item {
+      display: flex; gap: 14px; padding: 16px 18px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--white); cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+      text-align: left; width: 100%; font-family: var(--font-body);
+    }
+    .intent-item:hover { border-color: var(--teal); background: rgba(0,194,168,0.03); }
+    .intent-item.selected { border-color: var(--teal); background: rgba(0,194,168,0.06); }
+    .intent-item__icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .intent-item__text strong { display: block; font-size: 14px; color: var(--navy); margin-bottom: 3px; }
+    .intent-item__text span { font-size: 13px; color: var(--slate); line-height: 1.4; }
+
+    .response-promise {
+      margin-top: 28px; padding: 18px 20px;
+      background: var(--mist); border-radius: var(--radius);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .response-promise__icon { font-size: 20px; flex-shrink: 0; }
+    .response-promise__text { font-size: 14px; color: var(--slate); line-height: 1.55; }
+    .response-promise__text strong { color: var(--navy); }
+
+    .form-box {
+      background: var(--navy); border-radius: 6px;
+      padding: 44px 40px; position: relative; overflow: hidden;
+    }
+    .form-box::before {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(0,194,168,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .form-box__title {
+      font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; position: relative; z-index: 1; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: rgba(255,255,255,0.5); margin-bottom: 7px;
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius); font-family: var(--font-body);
+      font-size: 15px; color: var(--white);
+      background: rgba(255,255,255,0.06);
+      transition: border-color 0.18s, background 0.18s; outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group select { color: rgba(255,255,255,0.7); }
+    .form-group select option { background: var(--navy); color: var(--white); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal); background: rgba(0,194,168,0.06);
+    }
+    .form-group textarea { min-height: 130px; resize: vertical; }
+
+    .submit-btn {
+      width: 100%; padding: 15px; background: var(--teal);
+      color: var(--navy); border: none; border-radius: var(--radius);
+      font-family: var(--font-body); font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: background 0.18s, transform 0.18s;
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { background: #00a892; transform: translateY(-1px); }
+    .submit-btn::after { content: '→'; font-size: 16px; }
+    .form-note {
+      margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.3);
+      text-align: center; line-height: 1.5; position: relative; z-index: 1;
+    }
+
+    .location-strip {
+      background: var(--mist); border-top: 1px solid var(--border); padding: 48px 0;
+    }
+    .location-inner { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+    .location-pin { display: flex; align-items: center; gap: 16px; }
+    .location-pin__icon {
+      width: 48px; height: 48px; background: var(--navy);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .location-pin__text strong { display: block; font-size: 15px; color: var(--navy); font-weight: 700; }
+    .location-pin__text span { font-size: 13px; color: var(--slate); }
+    .location-divider { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
+
+    @media (max-width: 860px) {
+      .contact-cards { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-box { padding: 32px 24px; }
+    }
+  </style>
 </head>
 <body>
 
-<nav>
-  <div class="container nav-container">
-    <a class="brand" href="index.html">VishvAI<small>AI Infrastructure • Energy Innovation</small></a>
-    <div class="nav-links">
-      <a href="index.html" >Home</a>
-      <a href="about.html" >About</a>
-      <a href="services.html" >Services</a>
-      <a href="focus.html" >Focus Areas</a>
-      <a href="mission.html" >Mission</a>
-      <a href="careers.html" >Careers</a>
-      <a href="blog.html" >Blog</a>
-      <a href="contact.html" class="active">Contact</a>
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="logo.svg" alt="VishvAI"></a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="focus.html">Focus Areas</a>
+        <a href="mission.html">Mission</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Insights</a>
+        <a href="game.html">⚡ Simulator</a>
+        <a href="contact.html" class="active nav__cta">Contact Us</a>
+      </div>
+      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-  </div>
-</nav>
+  </nav>
 
-
-<header class="hero">
-  <div class="container hero-inner">
-    <span class="kicker">Contact</span>
-    <h1>Partnership and collaboration inquiries</h1>
-    <p class="lead">
-      VishvAI is interested in conversations with data center operators, infrastructure teams,
-      energy technology companies, and strategic partners.
-    </p>
-  </div>
-</header>
-
-<section class="band">
-  <div class="container split">
-    <div>
-      <div class="subtle">Get in touch</div>
-      <h2>Let’s build from practical opportunity to long-term growth.</h2>
-      <p class="lead">
-        Whether you need infrastructure-aligned electrical engineering capability now,
-        want to build a talent network, or want to explore energy technology partnerships for the future,
-        VishvAI would welcome the conversation.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="mailto:info@vishvai.org">Email VishvAI</a>
-        <a class="btn btn-secondary" href="mailto:jobs@vishvai.org">Careers Inbox</a>
+  <!-- HERO -->
+  <div class="contact-hero">
+    <div class="container">
+      <div class="contact-hero__top">
+        <div class="section-label" style="color: var(--teal);">Get in Touch</div>
+        <h1>Let's talk about what you're <em>building</em></h1>
+        <p>Whether you need engineering talent, want to explore a partnership, or are looking to join our network - we respond to every inquiry within one business day.</p>
       </div>
     </div>
-
-    <div class="panel">
-      <h3>Contact details</h3>
-      <p><strong>Email:</strong> info@vishvai.org</p>
-      <p><strong>Jobs:</strong> jobs@vishvai.org</p>
-      <p><strong>Location:</strong> United States</p>
-      <p><strong>Phone:</strong> +1 (425) 268-8778</p>
-      <p class="note"><strong>Positioning:</strong> Energy-ready AI infrastructure • Electrical engineering capability • Energy technology partnerships</p>
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:info@vishvai.org">
+        <div class="contact-card__icon">✉️</div>
+        <div class="contact-card__label">General</div>
+        <div class="contact-card__value">info@vishvai.org</div>
+        <div class="contact-card__sub">Clients, partnerships, questions</div>
+      </a>
+      <a class="contact-card" href="mailto:jobs@vishvai.org">
+        <div class="contact-card__icon">👷</div>
+        <div class="contact-card__label">Talent & Careers</div>
+        <div class="contact-card__value">jobs@vishvai.org</div>
+        <div class="contact-card__sub">Resume submissions, talent network</div>
+      </a>
+      <a class="contact-card" href="tel:+14252688778">
+        <div class="contact-card__icon">📞</div>
+        <div class="contact-card__label">Phone</div>
+        <div class="contact-card__value">+1 (425) 268-8778</div>
+        <div class="contact-card__sub">Redmond, WA · Business hours</div>
+      </a>
     </div>
   </div>
-</section>
 
-<footer class="footer">© 2026 VishvAI</footer>
+  <!-- FORM SECTION -->
+  <div class="form-section">
+    <div class="container">
+      <div class="form-grid">
+
+        <div class="form-info">
+          <div class="section-label">What brings you here?</div>
+          <div class="form-info__heading">Tell us what you need</div>
+          <p>Pick the option that fits - it helps us respond with something actually useful rather than a generic reply.</p>
+
+          <div class="intent-list">
+            <button class="intent-item" onclick="selectIntent(this,'client')">
+              <div class="intent-item__icon">🏗️</div>
+              <div class="intent-item__text">
+                <strong>I need electrical engineering talent</strong>
+                <span>Data center, EPC, or energy project - contract, extended, or permanent</span>
+              </div>
+            </button>
+            <button class="intent-item" onclick="selectIntent(this,'epc')">
+              <div class="intent-item__icon">⚡</div>
+              <div class="intent-item__text">
+                <strong>I'm an EPC / construction contractor</strong>
+                <span>Looking for project engineering support on a data center build</span>
+              </div>
+            </button>
+            <button class="intent-item" onclick="selectIntent(this,'partner')">
+              <div class="intent-item__icon">🤝</div>
+              <div class="intent-item__text">
+                <strong>I want to explore an energy partnership</strong>
+                <span>Fuel cell, hydrogen, storage, or distributed generation company</span>
+              </div>
+            </button>
+            <button class="intent-item" onclick="selectIntent(this,'talent')">
+              <div class="intent-item__icon">👷</div>
+              <div class="intent-item__text">
+                <strong>I'm an engineer - I want to join the network</strong>
+                <span>Experienced EE or recent graduate looking for AI infrastructure work</span>
+              </div>
+            </button>
+            <button class="intent-item" onclick="selectIntent(this,'other')">
+              <div class="intent-item__icon">💬</div>
+              <div class="intent-item__text">
+                <strong>Something else</strong>
+                <span>General question, media, or other inquiry</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="response-promise">
+            <div class="response-promise__icon">🕐</div>
+            <div class="response-promise__text">
+              <strong>We respond within one business day.</strong> No automated replies - a real person who understands infrastructure will get back to you.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-box">
+            <div class="form-box__title">Send a Message</div>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+              <input type="hidden" id="intentField" value="">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" id="fname" placeholder="Jane" required>
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" id="lname" placeholder="Smith" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Work Email</label>
+                <input type="email" id="email" placeholder="jane@company.com" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Company</label>
+                  <input type="text" id="company" placeholder="Organization">
+                </div>
+                <div class="form-group">
+                  <label>Phone (optional)</label>
+                  <input type="tel" id="phone" placeholder="+1 (425) ...">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Inquiry Type</label>
+                <select id="topic">
+                  <option value="">Select one...</option>
+                  <option value="Engineering talent">Engineering talent for a project</option>
+                  <option value="EPC support">EPC / construction support</option>
+                  <option value="Energy partnership">Energy technology partnership</option>
+                  <option value="Join talent network">Join the talent network</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea id="message" placeholder="Tell us what you're working on, what you need, and any relevant timeline or context..." required></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Send Message</button>
+              <div class="form-note">Opens your email client with everything pre-filled - just hit send.</div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION STRIP -->
+  <div class="location-strip">
+    <div class="container">
+      <div class="location-inner">
+        <div class="location-pin">
+          <div class="location-pin__icon">📍</div>
+          <div class="location-pin__text">
+            <strong>Redmond, Washington</strong>
+            <span>Pacific Northwest headquarters</span>
+          </div>
+        </div>
+        <div class="location-divider"></div>
+        <div class="location-pin">
+          <div class="location-pin__icon" style="background: rgba(0,194,168,0.15);">🏢</div>
+          <div class="location-pin__text">
+            <strong>10 miles from Microsoft campus</strong>
+            <span>Same corridor as Amazon &amp; Google data centers</span>
+          </div>
+        </div>
+        <div class="location-divider"></div>
+        <div class="location-pin">
+          <div class="location-pin__icon" style="background: rgba(0,194,168,0.15);">🌐</div>
+          <div class="location-pin__text">
+            <strong>Serving clients nationally</strong>
+            <span>Remote and on-site engagements</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="logo.svg" alt="VishvAI" style="height: 32px;">
+          <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="blog.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Engineering Talent</a></li>
+            <li><a href="services.html">EPC Support</a></li>
+            <li><a href="services.html">Energy Partnerships</a></li>
+            <li><a href="focus.html">Focus Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Join the Network</a></li>
+            <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
+            <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+            <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 VishvAI Inc. · Redmond, Washington</span>
+        <span>Built for the AI infrastructure era</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function selectIntent(el, type) {
+      document.querySelectorAll('.intent-item').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('intentField').value = type;
+      const map = { client:'Engineering talent', epc:'EPC support', partner:'Energy partnership', talent:'Join talent network', other:'Other' };
+      document.getElementById('topic').value = map[type] || '';
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const fname = document.getElementById('fname').value;
+      const lname = document.getElementById('lname').value;
+      const company = document.getElementById('company').value;
+      const phone = document.getElementById('phone').value;
+      const topic = document.getElementById('topic').value;
+      const message = document.getElementById('message').value;
+
+      const subject = `VishvAI Inquiry - ${topic || 'General'} - ${fname} ${lname}${company ? ' @ ' + company : ''}`;
+      const body = `Name: ${fname} ${lname}\nCompany: ${company || '-'}\nPhone: ${phone || '-'}\nInquiry: ${topic || '-'}\n\nMessage:\n${message}`;
+
+      window.location.href = `mailto:info@vishvai.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+  </script>
+
 </body>
 </html>

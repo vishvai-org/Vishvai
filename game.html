@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Power Your Data Center — VishvAI</title>
+  <title>Power Your Data Center - VishvAI</title>
   <meta name="description" content="Build your AI data center power stack. Balance carbon, cost, and uptime in this interactive energy simulator from VishvAI.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -366,7 +366,7 @@
     <div class="container">
       <div class="section-label" style="justify-content: center; display: flex;">Interactive Simulator</div>
       <h1>Power Your <em>Data Center</em></h1>
-      <p>Mix energy sources to hit 100MW. Balance carbon emissions, uptime reliability, and cost. The same tradeoffs real operators face — every day.</p>
+      <p>Mix energy sources to hit 100MW. Balance carbon emissions, uptime reliability, and cost. The same tradeoffs real operators face - every day.</p>
     </div>
   </div>
 
@@ -387,7 +387,7 @@
 
         <!-- LEFT: Sliders -->
         <div class="sliders-panel">
-          <h3>Energy Mix — drag to allocate megawatts</h3>
+          <h3>Energy Mix - drag to allocate megawatts</h3>
 
           <div class="power-total-bar">
             <span>Total allocated</span>
@@ -503,7 +503,7 @@
           <div class="metric">
             <div class="metric__header">
               <span class="metric__name">🌱 Carbon Score</span>
-              <span class="metric__val" id="m-carbon">—</span>
+              <span class="metric__val" id="m-carbon">-</span>
             </div>
             <div class="metric__bar"><div class="metric__bar-fill" id="b-carbon" style="width:0%; background:#38a169;"></div></div>
           </div>
@@ -511,7 +511,7 @@
           <div class="metric">
             <div class="metric__header">
               <span class="metric__name">⬆️ Uptime Reliability</span>
-              <span class="metric__val" id="m-uptime">—</span>
+              <span class="metric__val" id="m-uptime">-</span>
             </div>
             <div class="metric__bar"><div class="metric__bar-fill" id="b-uptime" style="width:0%; background:#3182ce;"></div></div>
           </div>
@@ -519,7 +519,7 @@
           <div class="metric">
             <div class="metric__header">
               <span class="metric__name">💰 Cost Efficiency</span>
-              <span class="metric__val" id="m-cost">—</span>
+              <span class="metric__val" id="m-cost">-</span>
             </div>
             <div class="metric__bar"><div class="metric__bar-fill" id="b-cost" style="width:0%; background:#d69e2e;"></div></div>
           </div>
@@ -527,7 +527,7 @@
           <div class="metric">
             <div class="metric__header">
               <span class="metric__name">🏗️ Grid Independence</span>
-              <span class="metric__val" id="m-indep">—</span>
+              <span class="metric__val" id="m-indep">-</span>
             </div>
             <div class="metric__bar"><div class="metric__bar-fill" id="b-indep" style="width:0%; background:#805ad5;"></div></div>
           </div>
@@ -555,12 +555,12 @@
         <div style="background: var(--mist); border-radius: 4px; padding: 32px;">
           <div class="section-label">Why This Matters</div>
           <h3 style="margin-bottom: 12px;">Real operators face these tradeoffs daily</h3>
-          <p style="font-size: 15px; color: var(--slate); line-height: 1.7;">Grid interconnection queues in major US markets now stretch 4–7 years. Operators building AI data centers can't wait. On-site generation, fuel cells, and storage are moving from backup roles to primary power supply — and the electrical engineers who can design and commission these hybrid systems are the rarest talent in infrastructure.</p>
+          <p style="font-size: 15px; color: var(--slate); line-height: 1.7;">Grid interconnection queues in major US markets now stretch 4-7 years. Operators building AI data centers can't wait. On-site generation, fuel cells, and storage are moving from backup roles to primary power supply - and the electrical engineers who can design and commission these hybrid systems are the rarest talent in infrastructure.</p>
         </div>
         <div style="background: var(--navy); border-radius: 4px; padding: 32px; color: white;">
           <div class="section-label">VishvAI Can Help</div>
           <h3 style="color: white; margin-bottom: 12px;">We find the engineers who make it work</h3>
-          <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 20px;">Whether you're commissioning a fuel cell installation, retrofitting a colo for higher power density, or building a new AI campus from scratch — the execution depends on who your electrical engineers are.</p>
+          <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 20px;">Whether you're commissioning a fuel cell installation, retrofitting a colo for higher power density, or building a new AI campus from scratch - the execution depends on who your electrical engineers are.</p>
           <a href="contact.html" class="btn btn--primary" style="padding: 10px 20px; font-size: 13px;">Talk to VishvAI</a>
         </div>
       </div>
@@ -615,15 +615,15 @@
       name: 'Greenfield Campus',
       description: 'Building from scratch. No grid constraint yet. Optimize for long-term cost and carbon.',
       weights: { carbon: 0.3, uptime: 0.35, cost: 0.25, indep: 0.1 },
-      tips: ['💡 Tip: Greenfield gives you flexibility — design for 99.999% uptime from day one.',
+      tips: ['💡 Tip: Greenfield gives you flexibility - design for 99.999% uptime from day one.',
              '💡 Tip: A fuel cell + battery combination can get you to 5 nines reliability.',
-             '💡 Tip: Solar is cheap but intermittent — always pair it with storage.']
+             '💡 Tip: Solar is cheap but intermittent - always pair it with storage.']
     },
     retrofit: {
       name: 'Retrofit Colo',
-      description: 'Existing facility. Power density increasing. Grid is fixed — you need to supplement.',
+      description: 'Existing facility. Power density increasing. Grid is fixed - you need to supplement.',
       weights: { carbon: 0.2, uptime: 0.4, cost: 0.3, indep: 0.1 },
-      tips: ['💡 Tip: Retrofit scenarios prioritize uptime above all — existing tenants can\'t tolerate outages.',
+      tips: ['💡 Tip: Retrofit scenarios prioritize uptime above all - existing tenants can\'t tolerate outages.',
              '💡 Tip: Battery storage is fastest to deploy for supplemental capacity.',
              '💡 Tip: Fuel cells are ideal for on-site primary power when grid capacity is maxed out.']
     },
@@ -631,7 +631,7 @@
       name: 'Off-Grid AI Campus',
       description: 'Remote location. No utility access. 100% on-site generation required.',
       weights: { carbon: 0.25, uptime: 0.3, cost: 0.15, indep: 0.3 },
-      tips: ['💡 Tip: Off-grid means grid independence is your primary constraint — weight it accordingly.',
+      tips: ['💡 Tip: Off-grid means grid independence is your primary constraint - weight it accordingly.',
              '💡 Tip: Hydrogen storage bridges the intermittency gap for solar in remote sites.',
              '💡 Tip: Fuel cells are the backbone of serious off-grid data center power.']
     },
@@ -639,7 +639,7 @@
       name: 'Grid Constrained',
       description: 'Interconnection queue: 6 years. You need power now. Minimize grid dependency.',
       weights: { carbon: 0.15, uptime: 0.35, cost: 0.15, indep: 0.35 },
-      tips: ['💡 Tip: Grid constrained? On-site generation isn\'t a nice-to-have — it\'s the only path forward.',
+      tips: ['💡 Tip: Grid constrained? On-site generation isn\'t a nice-to-have - it\'s the only path forward.',
              '💡 Tip: Bloom Energy\'s fuel cells are already deployed at hyperscale for exactly this reason.',
              '💡 Tip: Battery + fuel cell gives you dispatchable power without any grid interconnection.']
     }
@@ -686,7 +686,7 @@
 
     if (total === 0) {
       ['carbon','uptime','cost','indep'].forEach(m => {
-        document.getElementById('m-'+m).textContent = '—';
+        document.getElementById('m-'+m).textContent = '-';
         document.getElementById('b-'+m).style.width = '0%';
       });
       document.getElementById('overall-score').textContent = '0';
@@ -741,10 +741,10 @@
       vEl.textContent = '🌟 Excellent mix. Resilient, clean, and viable at scale. A serious operator would approve.';
     } else if (overall >= 62) {
       vEl.className = 'verdict verdict--good';
-      vEl.textContent = '✅ Solid stack. Good reliability — room to improve carbon or cost efficiency.';
+      vEl.textContent = '✅ Solid stack. Good reliability - room to improve carbon or cost efficiency.';
     } else if (overall >= 45) {
       vEl.className = 'verdict verdict--ok';
-      vEl.textContent = '⚠️ Workable but exposed. This mix has real risks — grid dependency or intermittency gaps.';
+      vEl.textContent = '⚠️ Workable but exposed. This mix has real risks - grid dependency or intermittency gaps.';
     } else {
       vEl.className = 'verdict verdict--poor';
       vEl.textContent = '❌ High risk stack. Carbon exposure, uptime gaps, or grid dependency will cause problems at scale.';

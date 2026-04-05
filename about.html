@@ -3,146 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About VishvAI | AI Infrastructure & Energy</title>
-  <meta name="description" content="VishvAI is built on the thesis that AI's real bottleneck is energy and execution, not software. Learn why we're positioning at the intersection of electrical engineering and innovative power.">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <title>About - VishvAI</title>
+  <meta name="description" content="VishvAI is built around the belief that the real constraint on AI growth is energy infrastructure, not software, not chips.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="/index.html"><img src="/logo.svg" alt="VishvAI"></a>
-    <ul class="nav-links">
-      <li><a href="/index.html">Home</a></li>
-      <li><a href="/about.html" class="active">About</a></li>
-      <li><a href="/services.html">Services</a></li>
-      <li><a href="/focus.html">Focus Areas</a></li>
-      <li><a href="/blog.html">Insights</a></li>
-      <li><a href="/careers.html">Careers</a></li>
-      <li><a href="/contact.html" class="nav-cta">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<div class="page-hero">
-  <div class="container">
-    <div class="section-eyebrow">About VishvAI</div>
-    <h1>AI runs on software. But software runs on power.</h1>
-    <p>VishvAI is built on a simple thesis: the defining constraint on AI infrastructure growth is not compute — it's energy readiness, power systems capability, and the engineers who can execute at scale.</p>
-  </div>
-</div>
-
-<!-- THESIS -->
-<section>
-  <div class="container">
-    <div class="two-col">
-      <div class="prose">
-        <h2>The bottleneck nobody budgeted for</h2>
-        <p>When hyperscalers started building the current generation of AI data centers, they modeled GPU costs, cooling, bandwidth, and real estate. What caught many of them off-guard was the power systems layer — specifically the shortage of electrical engineers who can design, commission, and operate facilities at 100+ MW scale.</p>
-        <p>Demand for data center electrical engineers has nearly tripled since 2022. High-voltage EE roles are consistently among the hardest positions to fill in the industry. And the engineers who have the right experience know their value — which means operators who can't find them quickly pay for it in delays, cost overruns, and commissioning risk.</p>
-        <p>VishvAI exists at that gap. We maintain a network of pre-vetted electrical engineers with the specific backgrounds that data center operators and EPC contractors need — and we work fast.</p>
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="logo.svg" alt="VishvAI"></a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="focus.html">Focus Areas</a>
+        <a href="mission.html">Mission</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Insights</a>
+        <a href="game.html">&#9889; Simulator</a>
+        <a href="contact.html" class="nav__cta">Contact Us</a>
       </div>
-      <div>
-        <div class="stat-grid" style="display:flex;flex-direction:column;gap:24px;">
-          <div class="card" style="text-align:center;">
-            <div class="stat-num" style="font-size:2rem;color:var(--blue);">3×</div>
-            <div style="font-size:0.9rem;color:var(--slate-light);margin-top:8px;">Increase in demand for data center electrical engineers since 2022</div>
-          </div>
-          <div class="card" style="text-align:center;">
-            <div class="stat-num" style="font-size:2rem;color:var(--blue);">18–24 mo</div>
-            <div style="font-size:0.9rem;color:var(--slate-light);margin-top:8px;">Typical grid interconnection queue for new large facilities</div>
-          </div>
-          <div class="card" style="text-align:center;">
-            <div class="stat-num" style="font-size:2rem;color:var(--blue);">$5B</div>
-            <div style="font-size:0.9rem;color:var(--slate-light);margin-top:8px;">Bloom Energy–Brookfield fuel cell deal for AI data centers, 2026</div>
+      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">About VishvAI</div>
+      <h1>AI may drive demand. Energy is the foundation layer.</h1>
+      <p>We are building the engineering capability and energy partnerships that AI infrastructure actually runs on.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Our Thesis</div>
+          <h2>The real bottleneck is not compute. It is power.</h2>
+          <p class="lead">Chips and software get the headlines. But every data center expansion ultimately hits the same wall: Can you get power to the rack? Can you keep it running reliably?</p>
+          <p style="margin-top: 24px; color: var(--slate); font-size: 16px; line-height: 1.75;">The electrical engineers who design, commission, and operate these power systems are among the most sought-after professionals in the United States right now. Demand has nearly tripled since 2020. The talent supply has not moved anywhere close to that pace.</p>
+          <p style="margin-top: 20px; color: var(--slate); font-size: 16px; line-height: 1.75;">VishvAI was built to close that gap, starting in the Pacific Northwest, where Microsoft, Amazon, and Google are operating some of the largest AI infrastructure buildouts in the world.</p>
+        </div>
+        <div style="background: var(--mist); border-radius: 4px; padding: 48px 40px;">
+          <div class="section-label">Where We Operate</div>
+          <h3 style="margin-bottom: 20px;">Redmond, Washington</h3>
+          <p style="color: var(--slate); font-size: 15px; line-height: 1.75; margin-bottom: 24px;">We are headquartered in Redmond, less than 10 miles from Microsoft's global campus, and within the same regional corridor as Amazon Web Services' largest US data center clusters and Google's Pacific Northwest facilities.</p>
+          <div style="margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--border);">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0;"></div><span style="font-size: 14px; color: var(--navy); font-weight: 500;">Microsoft &middot; Redmond, WA</span></div>
+              <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0;"></div><span style="font-size: 14px; color: var(--navy); font-weight: 500;">Amazon Web Services &middot; Multiple PNW Sites</span></div>
+              <div style="display: flex; align-items: center; gap: 16px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0;"></div><span style="font-size: 14px; color: var(--navy); font-weight: 500;">Google &middot; The Dalles, OR and Surrounding Region</span></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- WHY PNW -->
-<section class="alt">
-  <div class="container">
-    <div class="section-eyebrow">Location</div>
-    <h2 class="section-title">Redmond, WA — at the center of it all.</h2>
-    <p class="section-sub">The Pacific Northwest isn't just where we happen to be. It's the highest concentration of hyperscale AI infrastructure on the planet, and it's in our backyard.</p>
-    <div class="card-grid">
-      <div class="card">
-        <div class="card-icon">🏢</div>
-        <h3>Microsoft</h3>
-        <p>Global headquarters 3 miles from our office. Operating hundreds of megawatts of AI compute infrastructure across the Puget Sound region — and expanding fast.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📦</div>
-        <h3>Amazon Web Services</h3>
-        <p>AWS headquarters in Seattle, with major data center campuses across Eastern Washington and Oregon. One of the largest infrastructure operators in the region.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🔍</div>
-        <h3>Google</h3>
-        <p>Significant engineering and infrastructure presence throughout the Pacific Northwest, with major data center investment ongoing across the Columbia River corridor.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">⚡</div>
-        <h3>Clean Power Advantage</h3>
-        <p>The region's access to low-carbon hydropower makes it uniquely attractive for AI operators facing sustainability mandates — and a natural home for innovative energy technology pilots.</p>
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-label">Why We Exist</div>
+      <h2 style="max-width: 620px;">Infrastructure operators deserve better than generic staffing</h2>
+      <p class="lead">Traditional staffing firms do not understand kilowatts, switchgear, or commissioning timelines. They send resumes. We send engineers who can actually do the work.</p>
+      <div class="card-grid">
+        <div class="card card--dark">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Infrastructure-first thinking</h3>
+          <p>Every engineer in our network is evaluated on real infrastructure experience: power systems, HV design, energy operations, and data center environments.</p>
+        </div>
+        <div class="card card--dark">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Strategic, not transactional</h3>
+          <p>We are building toward energy partnerships and long-term infrastructure value, not just filling seats. Clients get a partner who understands where the market is going.</p>
+        </div>
+        <div class="card card--dark">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <h3>Built for urgency</h3>
+          <p>Data center projects do not move on 90-day hiring cycles. Our model is designed to respond quickly, with engineers who are ready to work in these environments.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ROADMAP -->
-<section>
-  <div class="container">
-    <div class="section-eyebrow">How We Grow</div>
-    <h2 class="section-title">Infrastructure capability first. Platform ambition always.</h2>
-    <p class="section-sub">VishvAI is designed to grow from an engineering talent network into a full infrastructure and energy platform — one credible step at a time.</p>
-    <div class="timeline">
-      <div class="timeline-item">
-        <h3>Phase 1 — Engineering Talent Network</h3>
-        <p>Build a curated network of specialized electrical engineers. Place them with data centers, EPC contractors, and energy operators who need execution capability now. Generate revenue, build relationships, learn the market from the inside.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Phase 2 — Energy Technology Partnerships</h3>
-        <p>Use operator relationships to introduce innovative energy companies — fuel cells, hydrogen, distributed energy, storage — into real infrastructure settings. Develop referral and co-sell arrangements with technology partners like Bloom Energy.</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Phase 3 — Infrastructure Intelligence</h3>
-        <p>Layer analytics, optimization, and decision support on top of the operator relationships and field knowledge built in Phases 1 and 2. Move from services to a platform with recurring value and defensible differentiation.</p>
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Energy Vision</div>
+          <h2>Beyond staffing and into the energy technology ecosystem</h2>
+          <p class="lead">The same operators who need electrical engineers today are also evaluating fuel cells, hydrogen systems, and distributed storage for tomorrow's power challenges.</p>
+          <p style="margin-top: 24px; color: var(--slate); font-size: 16px; line-height: 1.75;">VishvAI is positioning to connect both sides of that conversation. We are building relationships with innovative energy companies who are developing technologies that AI data centers will eventually need at scale.</p>
+          <a href="focus.html" class="btn btn--navy" style="margin-top: 36px;">Explore Focus Areas</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="background: var(--mist); border-radius: 4px; padding: 28px 32px; border-left: 3px solid var(--teal);">
+            <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--navy);">$5B</div>
+            <div style="font-size: 14px; color: var(--slate); margin-top: 6px;">Bloom Energy commitment to fuel cell infrastructure for AI data centers (2025)</div>
+          </div>
+          <div style="background: var(--mist); border-radius: 4px; padding: 28px 32px; border-left: 3px solid var(--teal);">
+            <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--navy);">3x</div>
+            <div style="font-size: 14px; color: var(--slate); margin-top: 6px;">Growth in electrical engineering demand at data centers since 2022</div>
+          </div>
+          <div style="background: var(--mist); border-radius: 4px; padding: 28px 32px; border-left: 3px solid var(--teal);">
+            <div style="font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--navy);">#1</div>
+            <div style="font-size: 14px; color: var(--slate); margin-top: 6px;">High-voltage EE roles ranked among the hardest-to-fill positions in infrastructure, 2026</div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="cta-band">
-  <h2>Interested in working with us?</h2>
-  <p>Whether you're an infrastructure operator, an energy company, or an engineer — we'd like to hear from you.</p>
-  <a href="/contact.html" class="btn btn-outline">Start a Conversation</a>
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="/logo.svg" alt="VishvAI" style="height:30px;filter:brightness(0) invert(1);opacity:0.85">
-      <p>Electrical engineering talent and energy partnerships for AI infrastructure. Based in Redmond, WA.</p>
-    </div>
-    <div class="footer-links">
-      <a href="/about.html">About</a>
-      <a href="/services.html">Services</a>
-      <a href="/focus.html">Focus Areas</a>
-      <a href="/blog.html">Insights</a>
-      <a href="/careers.html">Careers</a>
-      <a href="/contact.html">Contact</a>
+  <div class="cta-band">
+    <div class="container">
+      <h2>Let's talk about your project</h2>
+      <p>Whether you need engineering talent or want to explore a partnership, we are a straightforward conversation away.</p>
+      <a href="contact.html" class="btn btn--navy">Contact VishvAI</a>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span>© 2026 VishvAI Inc. Redmond, Washington.</span>
-    <span><a href="mailto:info@vishvai.org" style="color:#64748B">info@vishvai.org</a></span>
-  </div>
-</footer>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="logo.svg" alt="VishvAI" style="height: 32px;">
+          <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="blog.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Engineering Talent</a></li>
+            <li><a href="services.html">EPC Support</a></li>
+            <li><a href="services.html">Energy Partnerships</a></li>
+            <li><a href="focus.html">Focus Areas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Join the Network</a></li>
+            <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
+            <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+            <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 VishvAI Inc. &middot; Redmond, Washington</span>
+        <span>Built for the AI infrastructure era</span>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
