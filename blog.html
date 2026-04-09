@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Insights - VishvAI</title>
-  <meta name="description" content="Practical perspectives on AI data center power, electrical engineering talent, and energy technology from VishvAI.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VishvAI | Insights</title>
+  <meta name="description" content="Practical perspectives on AI infrastructure power, electrical engineering execution, and energy technology entering the data center market." />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="logo.svg" alt="VishvAI"></a>
-      <div class="nav__links">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="logo.svg" alt="VishvAI" class="logo" />
+      </a>
+      <nav class="site-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
@@ -22,122 +23,117 @@
         <a href="careers.html">Careers</a>
         <a href="blog.html" class="active">Insights</a>
         <a href="game.html">&#9889; Simulator</a>
-        <a href="contact.html" class="nav__cta">Contact Us</a>
-      </div>
-      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-
-  <div class="page-hero">
+  <section class="page-hero">
     <div class="container">
-      <div class="section-label">VishvAI Insights</div>
-      <h1>Clear thinking on the energy reality behind AI infrastructure</h1>
-      <p>Practical perspectives for operators, EPC teams, and energy innovators navigating the power challenges of the AI era.</p>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; margin-bottom: 60px; background: var(--mist); border-radius: 4px; overflow: hidden; border: 1px solid var(--border);">
-        <div style="padding: 48px;">
-          <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px;">Featured &middot; Infrastructure</div>
-          <h2 style="font-size: 30px; line-height: 1.2; margin-bottom: 16px;"><a href="post-power-constraint.html" style="color: var(--navy);">Why Power Availability Is Now the Critical Constraint on AI Infrastructure Growth</a></h2>
-          <p style="font-size: 16px; color: var(--slate); line-height: 1.7; margin-bottom: 32px;">Grid interconnection timelines, on-site generation options, and facility power readiness now shape AI data center expansion decisions as much as compute demand does.</p>
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-size: 13px; color: var(--slate);">March 2026 &middot; 6 min read</span>
-            <a href="post-power-constraint.html" class="btn btn--primary" style="padding: 10px 20px; font-size: 13px;">Read Article</a>
-          </div>
-        </div>
-        <div style="background: var(--navy); display: flex; align-items: center; justify-content: center; min-height: 280px; position: relative; overflow: hidden;">
-          <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(0,194,168,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,168,0.06) 1px, transparent 1px); background-size: 28px 28px;"></div>
-          <div style="position: relative; z-index: 1; text-align: center; padding: 40px;">
-            <div style="font-family: var(--font-display); font-size: 64px; font-weight: 700; color: var(--teal); line-height: 1;">&#9889;</div>
-            <div style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 16px; letter-spacing: 1px; text-transform: uppercase;">Power &middot; Grid &middot; Infrastructure</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="post-grid">
-        <a href="post-ee-partners.html" class="post-card">
-          <div class="post-card__body">
-            <div class="post-card__tag">Talent and Execution</div>
-            <h3>What Data Center Teams Should Look for in Electrical Engineering Execution Partners</h3>
-            <p>Commissioning quality, uptime confidence, and schedule risk all depend on who your engineers are. Most operators do not have a rigorous framework for evaluating that.</p>
-          </div>
-          <div class="post-card__footer">
-            <span class="post-card__meta">February 2026 &middot; 5 min read</span>
-            <span class="post-card__read">Read</span>
-          </div>
-        </a>
-        <a href="post-fuel-cells.html" class="post-card">
-          <div class="post-card__body">
-            <div class="post-card__tag">Energy Technology</div>
-            <h3>Fuel Cells at the Data Center Gate: What the Bloom / Brookfield Deal Actually Signals</h3>
-            <p>A $5B commitment to fuel cell power for AI data centers is not a pilot program. It is a market signal that stationary fuel cells have crossed a commercial credibility threshold.</p>
-          </div>
-          <div class="post-card__footer">
-            <span class="post-card__meta">January 2026 &middot; 7 min read</span>
-            <span class="post-card__read">Read</span>
-          </div>
-        </a>
-      </div>
-
-      <div style="margin-top: 72px; padding: 40px; background: var(--navy); border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
-        <div>
-          <div class="section-label">Our Editorial Approach</div>
-          <h3 style="color: white; font-size: 22px; margin-bottom: 12px;">Infrastructure-first. Commercially grounded. No hype.</h3>
-          <p style="font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.7;">We write for operators and project teams who make real decisions about power, talent, and energy technology. Every piece connects market change to practical implications.</p>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: flex; gap: 12px; align-items: flex-start;"><div style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 6px;"></div><div style="font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5;">Analysis of real power and infrastructure decisions, not technology speculation</div></div>
-          <div style="display: flex; gap: 12px; align-items: flex-start;"><div style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 6px;"></div><div style="font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5;">Perspectives useful enough that a buyer or partner could share them internally</div></div>
-          <div style="display: flex; gap: 12px; align-items: flex-start;"><div style="width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 6px;"></div><div style="font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5;">Written from the engineering and operational side, not the marketing side</div></div>
-        </div>
-      </div>
+      <div class="page-hero-label">Insights</div>
+      <h1>Clear thinking on AI infrastructure power.</h1>
+      <p class="page-hero-sub">Practical perspectives on data center power constraints, electrical engineering execution, and energy technologies entering the AI infrastructure market. Written for operators, infrastructure teams, and energy innovators.</p>
     </div>
   </section>
 
-  <div class="cta-band">
+  <section class="section">
     <div class="container">
-      <h2>Have a topic you would like us to cover?</h2>
-      <p>We write about what operators and engineers actually need to know. If there is a question worth answering, we would like to hear it.</p>
-      <a href="contact.html" class="btn btn--navy">Get in Touch</a>
-    </div>
-  </div>
 
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand"><img src="logo.svg" alt="VishvAI" style="height: 32px;"><p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p></div>
-        <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="blog.html">Insights</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-        <div><h4>Services</h4><ul><li><a href="services.html">Engineering Talent</a></li><li><a href="services.html">EPC Support</a></li><li><a href="services.html">Energy Partnerships</a></li><li><a href="focus.html">Focus Areas</a></li></ul></div>
-        <div><h4>Connect</h4><ul><li><a href="careers.html">Join the Network</a></li><li><a href="tel:+14252688778">+1 (425) 268-8778</a></li><li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li><li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li></ul></div>
+      <div class="blog-featured">
+        <a href="post-power-constraint.html" class="blog-featured-card">
+          <div class="blog-card-meta">
+            <span class="blog-tag">Infrastructure</span>
+            <span class="blog-date">March 2026 &middot; 6 min read</span>
+          </div>
+          <h2 class="blog-featured-title">Why Power Availability Is Now the Critical Constraint on AI Infrastructure Growth</h2>
+          <p class="blog-featured-excerpt">Grid interconnection timelines now stretch four to seven years in major US markets. Operators who secured utility capacity early hold strategic advantages that new entrants cannot easily replicate. Here is what that means for data center planning today.</p>
+          <span class="blog-read-link">Read &rarr;</span>
+        </a>
       </div>
-      <div class="footer__bottom"><span>&copy; 2026 VishvAI Inc. &middot; Redmond, Washington</span><span>Built for the AI infrastructure era</span></div>
+
+      <div class="blog-grid">
+
+        <a href="post-ee-partners.html" class="blog-card">
+          <div class="blog-card-meta">
+            <span class="blog-tag">Talent</span>
+            <span class="blog-date">February 2026 &middot; 5 min read</span>
+          </div>
+          <h3 class="blog-card-title">What Data Center Teams Should Look for in Electrical Engineering Execution Partners</h3>
+          <p class="blog-card-excerpt">Delivery quality, commissioning confidence, and schedule risk depend heavily on who your engineers are - not just how many you have. The criteria that matter are rarely the ones that appear in a job description.</p>
+          <span class="blog-read-link">Read &rarr;</span>
+        </a>
+
+        <a href="post-fuel-cells.html" class="blog-card">
+          <div class="blog-card-meta">
+            <span class="blog-tag">Energy</span>
+            <span class="blog-date">January 2026 &middot; 7 min read</span>
+          </div>
+          <h3 class="blog-card-title">Fuel Cells at the Data Center Gate: What the Bloom / Brookfield Deal Signals</h3>
+          <p class="blog-card-excerpt">A $5 billion commitment to fuel cell infrastructure for AI data centers signals that distributed generation has crossed a credibility threshold. What it means for operators evaluating on-site generation and the engineers who will deploy it.</p>
+          <span class="blog-read-link">Read &rarr;</span>
+        </a>
+
+      </div>
+
+      <div class="blog-editorial">
+        <h3>Editorial focus</h3>
+        <p>VishvAI publishes practical perspectives on data center power, infrastructure readiness, engineering execution, and energy technology. Every piece connects market change to real operating implications - focused on execution, not hype.</p>
+        <p>New insights published monthly. Topics are driven by what operators and energy partners are actually navigating in the market.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-alt cta-section">
+    <div class="container cta-inner">
+      <h2>Discuss an infrastructure challenge</h2>
+      <p>Whether you are working through a power constraint, evaluating engineering partners, or exploring energy technology options - we are close to this market and happy to talk through it.</p>
+      <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.svg" alt="VishvAI" class="footer-logo" />
+        <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="mission.html">Mission</a></li>
+            <li><a href="blog.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Engineering Talent</a></li>
+            <li><a href="services.html">EPC Support</a></li>
+            <li><a href="services.html">Energy Partnerships</a></li>
+            <li><a href="focus.html">Focus Areas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="careers.html">Join the Network</a></li>
+            <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
+            <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+            <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 VishvAI Inc. &middot; Redmond, Washington &middot; Built for the AI infrastructure era</p>
+      </div>
     </div>
   </footer>
-
-
-  <script>
-    (function () {
-      const toggle = document.querySelector('.nav__toggle');
-      const links = document.querySelector('.nav__links');
-      if (toggle && links) {
-        toggle.addEventListener('click', function () {
-          links.classList.toggle('is-open');
-          toggle.setAttribute('aria-expanded', links.classList.contains('is-open') ? 'true' : 'false');
-        });
-        links.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            links.classList.remove('is-open');
-            toggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-    })();
-  </script>
 
 </body>
 </html>
