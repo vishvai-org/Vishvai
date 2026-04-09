@@ -1,190 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Focus Areas - VishvAI</title>
-  <meta name="description" content="VishvAI focuses on hyperscale and colo data centers, EPC construction, and innovative energy technology companies.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>VishvAI | Focus Areas</title>
+  <meta name="description" content="Three market segments: hyperscale data centers, EPC contractors, and innovative energy technology companies."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  
 </head>
 <body>
-
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="logo.svg" alt="VishvAI"></a>
-      <div class="nav__links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="focus.html" class="active">Focus Areas</a>
-        <a href="mission.html">Mission</a>
-        <a href="careers.html">Careers</a>
-        <a href="blog.html">Insights</a>
-        <a href="game.html">&#9889; Simulator</a>
-        <a href="contact.html" class="nav__cta">Contact Us</a>
-      </div>
-      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
+      <nav class="site-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html" class="active">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
-  </nav>
-
+  </header>
 
   <div class="page-hero">
     <div class="container">
-      <div class="section-label">Focus Areas</div>
+      <div class="lbl">Focus Areas</div>
       <h1>Where we work and who we serve</h1>
-      <p>Three market segments. One common thread: the electrical engineering and energy expertise that AI infrastructure depends on.</p>
+      <p class="sub">Three market segments. One common thread: the electrical engineering and energy expertise that AI infrastructure depends on.</p>
     </div>
   </div>
 
-  <section class="section">
+  <div class="section">
     <div class="container">
-      <div class="two-col">
+      <div style="display:grid;gap:2.5rem">
+
         <div>
-          <div class="section-label">Focus Area 01</div>
+          <div class="lbl">Focus Area 01</div>
           <h2>Hyperscale and Colocation Data Centers</h2>
-          <p class="lead">The operators running AI compute at the largest scale need electrical engineers with direct experience in high-density, mission-critical power environments.</p>
-          <p style="margin-top: 24px; color: var(--slate); font-size: 16px; line-height: 1.75;">We focus on the Pacific Northwest, where Microsoft, Amazon, and Google operate some of the world's largest AI data center campuses within our regional footprint, and support clients nationally where the right engineering background is in demand.</p>
-          <ul class="check-list" style="margin-top: 32px;">
-            <li>Hyperscale campus electrical operations and expansion</li>
-            <li>Colocation facility power system upgrades and densification</li>
-            <li>Critical systems commissioning and acceptance testing</li>
-            <li>Ongoing electrical operations and maintenance engineering support</li>
-          </ul>
-        </div>
-        <div style="background: var(--navy); border-radius: 4px; padding: 48px 36px; position: relative; overflow: hidden;">
-          <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(0,194,168,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,168,0.05) 1px, transparent 1px); background-size: 32px 32px;"></div>
-          <div style="position: relative; z-index: 1;">
-            <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 24px;">Our Regional Footprint</div>
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-              <div style="background: rgba(0,194,168,0.1); border: 1px solid rgba(0,194,168,0.2); border-radius: 4px; padding: 16px 20px;"><div style="font-weight: 600; color: white; font-size: 14px;">Redmond, WA - HQ</div><div style="font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px;">Adjacent to Microsoft global campus</div></div>
-              <div style="background: rgba(255,255,255,0.05); border-radius: 4px; padding: 16px 20px;"><div style="font-weight: 600; color: white; font-size: 14px;">Greater Seattle / Eastside</div><div style="font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px;">Amazon, major colo operators</div></div>
-              <div style="background: rgba(255,255,255,0.05); border-radius: 4px; padding: 16px 20px;"><div style="font-weight: 600; color: white; font-size: 14px;">Pacific Northwest - Oregon, Idaho</div><div style="font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px;">Google, Meta, regional hyperscalers</div></div>
-              <div style="background: rgba(255,255,255,0.05); border-radius: 4px; padding: 16px 20px;"><div style="font-weight: 600; color: white; font-size: 14px;">National</div><div style="font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px;">Remote and on-site for the right engagement</div></div>
-            </div>
+          <p style="max-width:700px;margin-bottom:1.5rem">The operators running AI compute at the largest scale need electrical engineers with direct experience in high-density, mission-critical power environments. We focus on the Pacific Northwest, where Microsoft, Amazon, and Google operate some of the world's largest AI data center campuses within our regional footprint, and support clients nationally.</p>
+          <div class="grid-2" style="margin-bottom:1.5rem">
+            <div class="card"><ul style="list-style:none;font-size:.9rem;color:#64748b"><li style="padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05)">Hyperscale campus electrical operations and expansion</li><li style="padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05)">Colocation facility power system upgrades and densification</li><li style="padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05)">Critical systems commissioning and acceptance testing</li><li style="padding:.3rem 0">Ongoing electrical operations and maintenance engineering</li></ul></div>
+            <div class="card"><div class="lbl" style="margin-bottom:.75rem">Our Regional Footprint</div><div style="font-size:.88rem"><p style="margin-bottom:.5rem"><strong style="color:#ccd6f6">Redmond, WA - HQ</strong><br/><span style="color:#475569">Adjacent to Microsoft global campus</span></p><p style="margin-bottom:.5rem"><strong style="color:#ccd6f6">Greater Seattle / Eastside</strong><br/><span style="color:#475569">Amazon, major colo operators</span></p><p style="margin-bottom:.5rem"><strong style="color:#ccd6f6">Pacific Northwest - Oregon, Idaho</strong><br/><span style="color:#475569">Google, Meta, regional hyperscalers</span></p><p style="margin-bottom:0"><strong style="color:#ccd6f6">National</strong><br/><span style="color:#475569">Remote and on-site for the right engagement</span></p></div></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section section--mist">
-    <div class="container">
-      <div class="section-label">Focus Area 02</div>
-      <h2>Data Center Construction and EPC Firms</h2>
-      <p class="lead" style="max-width: 640px;">Engineering, procurement, and construction firms building data center and energy infrastructure projects operate on aggressive timelines with zero tolerance for engineering gaps.</p>
-      <div class="card-grid">
-        <div class="card">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-          <h3>New Campus Construction</h3>
-          <p>Electrical engineering support for greenfield data center builds, from design review through commissioning. Engineers who understand data center construction timelines.</p>
+        <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:2.5rem">
+          <div class="lbl">Focus Area 02</div>
+          <h2>Data Center Construction and EPC Firms</h2>
+          <p style="max-width:700px;margin-bottom:1.5rem">Engineering, procurement, and construction firms building data center and energy infrastructure projects operate on aggressive timelines with zero tolerance for engineering gaps.</p>
+          <div class="grid-3">
+            <div class="card"><h3>New Campus Construction</h3><p style="font-size:.88rem;color:#475569">Electrical engineering support for greenfield data center builds, from design review through commissioning.</p></div>
+            <div class="card"><h3>Electrical Design Support</h3><p style="font-size:.88rem;color:#475569">Engineers who can perform design review, develop specifications, and produce documentation commissioning teams can use.</p></div>
+            <div class="card"><h3>Commissioning Management</h3><p style="font-size:.88rem;color:#475569">Experienced commissioning engineers who can manage IST, develop test scripts, and coordinate with utility and operations teams.</p></div>
+          </div>
         </div>
-        <div class="card">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-          <h3>Electrical Design Support</h3>
-          <p>Engineers who can perform design review, develop specifications, support procurement decisions, and produce documentation that commissioning and operations teams can use.</p>
-        </div>
-        <div class="card">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-          <h3>Commissioning Management</h3>
-          <p>Experienced commissioning engineers who can manage IST, develop test scripts, coordinate with utility and operations teams, and produce the documentation a completed project requires.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section section--dark">
-    <div class="container">
-      <div class="two-col">
-        <div>
-          <div class="section-label">Focus Area 03</div>
+        <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:2.5rem">
+          <div class="lbl">Focus Area 03</div>
           <h2>Innovative Energy Technology Companies</h2>
-          <p class="lead">Fuel cell, hydrogen, distributed storage, and distributed generation companies building products relevant to AI data center power challenges.</p>
-          <p style="margin-top: 24px; color: rgba(255,255,255,0.65); font-size: 16px; line-height: 1.75;">This is our partnership track. We develop commercial relationships with energy technology companies whose products can address the real power constraints that data center operators face, and help them reach buyers who are actively evaluating alternatives to conventional utility-only power supply.</p>
-          <a href="contact.html" class="btn btn--primary" style="margin-top: 36px;">Explore a Partnership</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-          <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 28px 32px;">
-            <h4 style="font-family: var(--font-body); font-size: 15px; font-weight: 600; color: white; margin-bottom: 12px;">What makes a strong partnership candidate</h4>
-            <ul style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
-              <li style="font-size: 14px; color: rgba(255,255,255,0.6); display: flex; gap: 8px;"><span style="color: var(--teal); flex-shrink: 0;">+</span>Technology that addresses primary or backup power supply at data center scale</li>
-              <li style="font-size: 14px; color: rgba(255,255,255,0.6); display: flex; gap: 8px;"><span style="color: var(--teal); flex-shrink: 0;">+</span>Commercial deployments or credible pilot results at relevant scale</li>
-              <li style="font-size: 14px; color: rgba(255,255,255,0.6); display: flex; gap: 8px;"><span style="color: var(--teal); flex-shrink: 0;">+</span>Interest in co-sell, referral, or channel partnership arrangements</li>
-              <li style="font-size: 14px; color: rgba(255,255,255,0.6); display: flex; gap: 8px;"><span style="color: var(--teal); flex-shrink: 0;">+</span>Willingness to engage in technical conversations with infrastructure buyers</li>
-            </ul>
-          </div>
-          <div style="background: rgba(0,194,168,0.08); border: 1px solid rgba(0,194,168,0.2); border-radius: 4px; padding: 28px 32px;">
-            <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px;">Market Signal</div>
-            <p style="font-size: 15px; color: white; line-height: 1.65; font-weight: 500;">The Bloom / Brookfield commitment of approximately $5B for AI data center fuel cells reflects a judgment that distributed generation has moved from pilot to infrastructure.</p>
-            <div style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px;">VishvAI Insights, January 2026</div>
+          <p style="max-width:700px;margin-bottom:1.5rem">Fuel cell, hydrogen, distributed storage, and distributed generation companies building products relevant to AI data center power challenges. This is our partnership track - we develop commercial relationships with energy technology companies and help them reach buyers who are actively evaluating alternatives to conventional utility-only power supply.</p>
+          <div class="grid-2">
+            <div class="card card-teal"><div class="lbl" style="margin-bottom:.75rem">What makes a strong partnership candidate</div><ul style="list-style:none;font-size:.88rem;color:#64748b"><li style="padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05)">Technology that addresses primary or backup power at data center scale</li><li style="padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05)">Commercial deployments or credible pilot results at relevant scale</li><li style="padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.05)">Interest in co-sell, referral, or channel partnership arrangements</li><li style="padding:.3rem 0">Willingness to engage in technical conversations with infrastructure buyers</li></ul><a href="contact.html" class="btn" style="margin-top:1.25rem;display:inline-block;font-size:.85rem">Explore a Partnership</a></div>
+            <div class="card"><div class="lbl" style="margin-bottom:.75rem">Market Signal</div><p style="font-size:.9rem">The Bloom / Brookfield commitment of approximately $5B for AI data center fuel cells reflects a judgment that distributed generation has moved from pilot to infrastructure.</p><p style="font-size:.8rem;color:#475569;margin-bottom:0">VishvAI Insights, January 2026</p></div>
           </div>
         </div>
+
       </div>
     </div>
-  </section>
+  </div>
 
   <div class="cta-band">
     <div class="container">
       <h2>Work with us</h2>
       <p>Whether you are a data center operator, an EPC contractor, or an energy technology company, we would like to hear from you.</p>
-      <a href="contact.html" class="btn btn--navy">Get in Touch</a>
+      <a href="contact.html" class="btn">Get in Touch</a>
     </div>
   </div>
 
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          <img src="logo.svg" alt="VishvAI" style="height: 32px;">
-          <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
-        </div>
-        <div><h4>Company</h4><ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="mission.html">Mission</a></li>
-            <li><a href="blog.html">Insights</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul></div>
-        <div><h4>Services</h4><ul>
-            <li><a href="services.html">Engineering Talent</a></li>
-            <li><a href="services.html">EPC Support</a></li>
-            <li><a href="services.html">Energy Partnerships</a></li>
-            <li><a href="focus.html">Focus Areas</a></li>
-        </ul></div>
-        <div><h4>Connect</h4><ul>
-            <li><a href="careers.html">Join the Network</a></li>
-            <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
-            <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
-            <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
-        </ul></div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.svg" alt="VishvAI" class="footer-logo"/>
+        <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
       </div>
-      <div class="footer__bottom">
-        <span>&copy; 2026 VishvAI Inc. &middot; Redmond, Washington</span>
-        <span>Built for the AI infrastructure era</span>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Company</h4><ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="blog.html">Insights</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Services</h4><ul>
+          <li><a href="services.html">Engineering Talent</a></li>
+          <li><a href="services.html">EPC Support</a></li>
+          <li><a href="services.html">Energy Partnerships</a></li>
+          <li><a href="focus.html">Focus Areas</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul>
+          <li><a href="careers.html">Join the Network</a></li>
+          <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
+          <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+          <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+        </ul></div>
       </div>
     </div>
+    <div class="footer-bottom"><div class="container">&copy; 2026 VishvAI Inc. &middot; Redmond, Washington &middot; Built for the AI infrastructure era</div></div>
   </footer>
-
-
-  <script>
-    (function () {
-      const toggle = document.querySelector('.nav__toggle');
-      const links = document.querySelector('.nav__links');
-      if (toggle && links) {
-        toggle.addEventListener('click', function () {
-          links.classList.toggle('is-open');
-          toggle.setAttribute('aria-expanded', links.classList.contains('is-open') ? 'true' : 'false');
-        });
-        links.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            links.classList.remove('is-open');
-            toggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-    })();
-  </script>
-
 </body>
 </html>

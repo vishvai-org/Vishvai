@@ -1,207 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>VishvAI | Insights</title>
-  <meta name="description" content="Practical perspectives on AI infrastructure power, electrical engineering execution, and energy technology entering the data center market." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #0a192f;
-      --navy2: #112240;
-      --teal: #64ffda;
-      --slate: #8892b0;
-      --light: #ccd6f6;
-      --white: #e6f1ff;
-      --font-d: 'Playfair Display', Georgia, serif;
-      --font-s: 'DM Sans', system-ui, sans-serif;
-    }
-    body { background: var(--navy); color: var(--slate); font-family: var(--font-s); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-
-    /* Header */
-    .site-header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(10,25,47,0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .header-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 0;
-      gap: 1rem;
-    }
-    .logo { height: 32px; width: auto; }
-    .site-nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
-    .site-nav a { font-size: 0.84rem; color: var(--slate); transition: color 0.2s; white-space: nowrap; }
-    .site-nav a:hover, .site-nav a.active { color: var(--teal); }
-    .nav-cta {
-      border: 1px solid var(--teal) !important;
-      color: var(--teal) !important;
-      padding: 0.38rem 1rem;
-      border-radius: 4px;
-      font-size: 0.82rem !important;
-    }
-    .nav-cta:hover { background: rgba(100,255,218,0.08) !important; }
-
-    /* Hero */
-    .page-hero { padding: 5rem 0 3.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .lbl {
-      font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--teal); margin-bottom: 1rem;
-    }
-    .page-hero h1 {
-      font-family: var(--font-d);
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--white); line-height: 1.2; margin-bottom: 1rem;
-    }
-    .page-hero .sub {
-      font-size: 1rem; color: var(--slate);
-      max-width: 580px; line-height: 1.75;
-    }
-
-    /* Featured card */
-    .section { padding: 3rem 0 2rem; }
-    .featured {
-      display: block;
-      background: rgba(100,255,218,0.04);
-      border: 1.5px solid rgba(100,255,218,0.18);
-      border-radius: 14px; padding: 2.5rem;
-      margin-bottom: 2rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .featured:hover { border-color: rgba(100,255,218,0.4); background: rgba(100,255,218,0.07); }
-    .meta { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
-    .tag {
-      font-size: 0.68rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--navy); background: var(--teal);
-      padding: 0.18rem 0.6rem; border-radius: 2rem;
-    }
-    .date { font-size: 0.8rem; color: #475569; }
-    .featured h2 {
-      font-family: var(--font-d);
-      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-      color: var(--white); line-height: 1.3; margin-bottom: 0.9rem;
-    }
-    .featured .excerpt {
-      font-size: 0.97rem; color: var(--slate);
-      line-height: 1.75; max-width: 680px; margin-bottom: 1.25rem;
-    }
-    .read { font-size: 0.85rem; font-weight: 600; color: var(--teal); }
-
-    /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      display: block;
-      background: rgba(255,255,255,0.025);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 12px; padding: 1.75rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .card:hover { border-color: rgba(100,255,218,0.25); background: rgba(255,255,255,0.045); }
-    .card h3 {
-      font-family: var(--font-d);
-      font-size: 1.08rem; color: var(--light);
-      line-height: 1.4; margin: 0.75rem 0 0.8rem;
-    }
-    .card .excerpt { font-size: 0.87rem; color: #475569; line-height: 1.65; margin-bottom: 1rem; }
-
-    /* Editorial */
-    .editorial {
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding-top: 2.5rem; margin-bottom: 1rem;
-    }
-    .editorial h3 {
-      font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--teal); margin-bottom: 0.75rem;
-    }
-    .editorial p { font-size: 0.9rem; color: #475569; line-height: 1.75; max-width: 620px; }
-    .editorial p + p { margin-top: 0.5rem; }
-
-    /* CTA */
-    .cta-band {
-      background: var(--navy2);
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 4rem 0; text-align: center;
-    }
-    .cta-band h2 {
-      font-family: var(--font-d);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      color: var(--white); margin-bottom: 0.75rem;
-    }
-    .cta-band p {
-      font-size: 0.97rem; color: var(--slate);
-      max-width: 500px; margin: 0 auto 1.75rem; line-height: 1.7;
-    }
-    .btn {
-      display: inline-block; padding: 0.75rem 1.75rem;
-      border-radius: 4px; font-size: 0.9rem; font-weight: 600;
-      background: var(--teal); color: var(--navy);
-      border: 1.5px solid var(--teal); transition: all 0.2s;
-    }
-    .btn:hover { background: transparent; color: var(--teal); }
-
-    /* Footer */
-    .site-footer { background: #060f1e; padding-top: 3rem; }
-    .footer-inner {
-      display: grid; grid-template-columns: 1.5fr 2fr;
-      gap: 3rem; padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    @media (max-width: 640px) {
-      .footer-inner { grid-template-columns: 1fr; }
-      .header-inner { flex-direction: column; align-items: flex-start; }
-    }
-    .footer-logo { height: 28px; margin-bottom: 0.75rem; }
-    .footer-brand p { font-size: 0.85rem; color: #334155; line-height: 1.6; }
-    .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .footer-col h4 {
-      font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--light); margin-bottom: 0.9rem;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 0.5rem; }
-    .footer-col a { font-size: 0.85rem; color: #334155; transition: color 0.2s; }
-    .footer-col a:hover { color: var(--teal); }
-    .footer-bottom {
-      padding: 1.25rem 0;
-      font-size: 0.8rem; color: #1e293b; text-align: center;
-    }
-  </style>
+  <meta name="description" content="Practical perspectives on AI infrastructure power, electrical engineering execution, and energy technology entering the data center market."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  
 </head>
 <body>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo" /></a>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="focus.html">Focus Areas</a>
-        <a href="mission.html">Mission</a>
-        <a href="careers.html">Careers</a>
-        <a href="blog.html" class="active">Insights</a>
-        <a href="game.html">&#9889; Simulator</a>
-        <a href="contact.html" class="nav-cta">Contact Us</a>
-      </nav>
+      <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
+      <nav class="site-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html" class="active">Insights</a><a href="game.html">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
 
@@ -216,42 +28,32 @@
   <div class="section">
     <div class="container">
 
-      <a href="post-power-constraint.html" class="featured">
-        <div class="meta">
-          <span class="tag">Infrastructure</span>
-          <span class="date">March 2026 &middot; 6 min read</span>
-        </div>
-        <h2>Why Power Availability Is Now the Critical Constraint on AI Infrastructure Growth</h2>
-        <p class="excerpt">Grid interconnection timelines now stretch four to seven years in major US markets. Operators who secured utility capacity early hold strategic advantages that new entrants cannot easily replicate. Here is what that means for data center planning today.</p>
+      <a href="post-power-constraint.html" class="card card-teal" style="display:block;text-decoration:none;margin-bottom:2rem">
+        <div class="meta"><span class="tag">Infrastructure</span><span class="date">March 2026 &middot; 6 min read</span></div>
+        <h2 style="font-size:clamp(1.3rem,2.5vw,1.75rem);margin-bottom:.9rem">Why Power Availability Is Now the Critical Constraint on AI Infrastructure Growth</h2>
+        <p style="max-width:680px;margin-bottom:1.1rem;color:#8892b0">Grid interconnection timelines now stretch four to seven years in major US markets. Operators who secured utility capacity early hold strategic advantages that new entrants cannot easily replicate. Here is what that means for data center planning today.</p>
         <span class="read">Read article &rarr;</span>
       </a>
 
-      <div class="grid">
-        <a href="post-ee-partners.html" class="card">
-          <div class="meta">
-            <span class="tag">Talent</span>
-            <span class="date">February 2026 &middot; 5 min read</span>
-          </div>
+      <div class="grid-2" style="margin-bottom:3rem">
+        <a href="post-ee-partners.html" class="card" style="display:block;text-decoration:none">
+          <div class="meta"><span class="tag">Talent</span><span class="date">February 2026 &middot; 5 min read</span></div>
           <h3>What Data Center Teams Should Look for in Electrical Engineering Execution Partners</h3>
-          <p class="excerpt">Delivery quality, commissioning confidence, and schedule risk depend heavily on who your engineers are - not just how many you have. The criteria that matter are rarely the ones in a job description.</p>
+          <p style="font-size:.87rem;color:#475569;margin-bottom:1rem">Delivery quality, commissioning confidence, and schedule risk depend heavily on who your engineers are - not just how many you have.</p>
           <span class="read">Read article &rarr;</span>
         </a>
-
-        <a href="post-fuel-cells.html" class="card">
-          <div class="meta">
-            <span class="tag">Energy</span>
-            <span class="date">January 2026 &middot; 7 min read</span>
-          </div>
+        <a href="post-fuel-cells.html" class="card" style="display:block;text-decoration:none">
+          <div class="meta"><span class="tag">Energy</span><span class="date">January 2026 &middot; 7 min read</span></div>
           <h3>Fuel Cells at the Data Center Gate: What the Bloom / Brookfield Deal Signals</h3>
-          <p class="excerpt">A $5 billion commitment to fuel cell infrastructure for AI data centers signals that distributed generation has crossed a credibility threshold. What it means for operators evaluating on-site generation.</p>
+          <p style="font-size:.87rem;color:#475569;margin-bottom:1rem">A $5 billion commitment to fuel cell infrastructure for AI data centers signals that distributed generation has crossed a credibility threshold.</p>
           <span class="read">Read article &rarr;</span>
         </a>
       </div>
 
-      <div class="editorial">
-        <h3>Editorial focus</h3>
-        <p>VishvAI publishes practical perspectives on data center power, infrastructure readiness, engineering execution, and energy technology. Every piece connects market change to real operating implications - focused on execution, not hype.</p>
-        <p>New insights published monthly. Topics are driven by what operators and energy partners are actually navigating in the market.</p>
+      <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:2rem">
+        <div class="lbl" style="margin-bottom:.75rem">Editorial focus</div>
+        <p style="font-size:.9rem;color:#475569;max-width:620px;line-height:1.75;margin-bottom:.5rem">VishvAI publishes practical perspectives on data center power, infrastructure readiness, engineering execution, and energy technology. Every piece connects market change to real operating implications - focused on execution, not hype.</p>
+        <p style="font-size:.9rem;color:#475569;max-width:620px;line-height:1.75;margin:0">New insights published monthly. Topics are driven by what operators and energy partners are actually navigating in the market.</p>
       </div>
 
     </div>
@@ -268,43 +70,31 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="logo.svg" alt="VishvAI" class="footer-logo" />
+        <img src="logo.svg" alt="VishvAI" class="footer-logo"/>
         <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
       </div>
       <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="mission.html">Mission</a></li>
-            <li><a href="blog.html">Insights</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="services.html">Engineering Talent</a></li>
-            <li><a href="services.html">EPC Support</a></li>
-            <li><a href="services.html">Energy Partnerships</a></li>
-            <li><a href="focus.html">Focus Areas</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Connect</h4>
-          <ul>
-            <li><a href="careers.html">Join the Network</a></li>
-            <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
-            <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
-            <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
-          </ul>
-        </div>
+        <div class="footer-col"><h4>Company</h4><ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="blog.html">Insights</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Services</h4><ul>
+          <li><a href="services.html">Engineering Talent</a></li>
+          <li><a href="services.html">EPC Support</a></li>
+          <li><a href="services.html">Energy Partnerships</a></li>
+          <li><a href="focus.html">Focus Areas</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul>
+          <li><a href="careers.html">Join the Network</a></li>
+          <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
+          <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+          <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+        </ul></div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container">&copy; 2026 VishvAI Inc. &middot; Redmond, Washington &middot; Built for the AI infrastructure era</div>
-    </div>
+    <div class="footer-bottom"><div class="container">&copy; 2026 VishvAI Inc. &middot; Redmond, Washington &middot; Built for the AI infrastructure era</div></div>
   </footer>
-
 </body>
 </html>
