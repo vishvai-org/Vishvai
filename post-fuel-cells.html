@@ -5,38 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fuel Cells at the Data Center Gate - VishvAI</title>
   <meta name="description" content="The Bloom Energy / Brookfield deal signals that fuel cells have crossed a commercial credibility threshold for AI data center power.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <style>
-
-    .post-hero { background: var(--navy); padding: 140px 0 80px; position: relative; overflow: hidden; }
-    .post-hero::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,194,168,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,168,0.04) 1px, transparent 1px); background-size: 48px 48px; }
+    .post-hero { background: var(--navy); padding: 100px 0 60px; position: relative; overflow: hidden; }
+    .post-hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(37,99,235,.08) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+    .post-hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #2563EB, #60A5FA, #2563EB); }
     .post-hero .container { position: relative; z-index: 1; }
-    .post-hero__tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; }
-    .post-hero h1 { font-family: var(--font-display); font-size: clamp(32px, 4vw, 54px); font-weight: 700; line-height: 1.1; color: var(--white); max-width: 740px; margin-bottom: 20px; }
-    .post-hero__meta { font-size: 14px; color: rgba(255,255,255,0.5); }
-    .post-content { max-width: 720px; margin: 0 auto; padding: 80px 32px; }
-    .post-content p { font-size: 17px; line-height: 1.8; color: #2D3748; margin-bottom: 28px; }
-    .post-content h2 { font-family: var(--font-display); font-size: 28px; margin: 52px 0 20px; color: var(--navy); }
-    .post-content h3 { font-family: var(--font-display); font-size: 20px; margin: 36px 0 14px; color: var(--navy); }
-    .post-content ul { margin: 0 0 28px 0; }
-    .post-content ul li { font-size: 17px; color: #2D3748; line-height: 1.7; padding: 6px 0 6px 24px; position: relative; }
-    .post-content ul li::before { content: ''; position: absolute; left: 0; top: 16px; width: 8px; height: 2px; background: var(--teal); }
-    .post-content .callout { background: var(--mist); border-left: 3px solid var(--teal); padding: 24px 28px; border-radius: 0 var(--radius) var(--radius) 0; margin: 36px 0; font-size: 16px; color: var(--navy); font-weight: 500; line-height: 1.65; }
-    .post-nav { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .post-nav a { font-size: 14px; color: var(--teal); font-weight: 600; }
-    .post-cta { margin-top: 60px; padding: 32px; background: var(--mist); border-radius: 4px; }
-    .post-cta__label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
-    .post-cta p { font-size: 15px; color: var(--slate); line-height: 1.65; margin-bottom: 16px; }
-
+    .post-hero__tag { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #60A5FA; margin-bottom: 1.25rem; display: block; }
+    .post-hero h1 { font-family: var(--font-d); font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; color: #fff; max-width: 760px; margin-bottom: 1rem; }
+    .post-hero__meta { font-size: .85rem; color: rgba(255,255,255,.5); }
+    .post-content { max-width: 720px; margin: 0 auto; padding: 5rem 2rem; }
+    .post-content p { font-size: 1.05rem; line-height: 1.85; color: #334155; margin-bottom: 1.6rem; }
+    .post-content h2 { font-family: var(--font-d); font-size: 1.6rem; margin: 3rem 0 1rem; color: #0F172A; }
+    .post-content h3 { font-family: var(--font-d); font-size: 1.2rem; margin: 2rem 0 .75rem; color: #0F172A; }
+    .post-content ul { margin: 0 0 1.6rem 0; }
+    .post-content ul li { font-size: 1.05rem; color: #334155; line-height: 1.75; padding: .4rem 0 .4rem 1.5rem; position: relative; }
+    .post-content ul li::before { content: ''; position: absolute; left: 0; top: 14px; width: 8px; height: 2px; background: #2563EB; }
+    .post-content .callout { background: #EFF6FF; border-left: 3px solid #2563EB; padding: 1.5rem 1.75rem; border-radius: 0 8px 8px 0; margin: 2rem 0; font-size: 1rem; color: #0F172A; font-weight: 500; line-height: 1.7; }
+    .post-nav { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .post-nav a { font-size: .88rem; color: #2563EB; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-cta { margin-top: 3.5rem; padding: 2rem; background: #EFF6FF; border-radius: 12px; border: 1px solid #BFDBFE; }
+    .post-cta__label { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #2563EB; margin-bottom: .75rem; display: block; }
+    .post-cta p { font-size: .95rem; color: #475569; line-height: 1.7; margin-bottom: 1rem; }
   </style>
 </head>
 <body>
 
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo"><img src="logo.svg" alt="VishvAI"></a>
-      <div class="nav__links">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
+      <nav class="site-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
@@ -44,17 +44,15 @@
         <a href="mission.html">Mission</a>
         <a href="careers.html">Careers</a>
         <a href="blog.html" class="active">Insights</a>
-        <a href="game.html">&#9889; Simulator</a>
-        <a href="contact.html" class="nav__cta">Contact Us</a>
-      </div>
-      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+        <a href="game.html">&#9889;&nbsp;Simulator</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
     </div>
-  </nav>
-
+  </header>
 
   <div class="post-hero">
     <div class="container">
-      <div class="post-hero__tag">Energy Technology &middot; January 2026</div>
+      <span class="post-hero__tag">Energy Technology &middot; January 2026</span>
       <h1>Fuel Cells at the Data Center Gate: What the Bloom / Brookfield Deal Actually Signals</h1>
       <div class="post-hero__meta">7 min read &middot; VishvAI Editorial</div>
     </div>
@@ -66,7 +64,7 @@
 
     <h2>Why the grid alone is not enough anymore</h2>
     <p>The conventional data center power model is straightforward: secure utility interconnection, build the facility's electrical infrastructure to match contracted capacity, maintain diesel backup generation for outage scenarios. That model works reasonably well when utility capacity is available, interconnection timelines are manageable, and backup generation is genuinely a backup rather than a primary power source.</p>
-    <p>All three of those conditions are now under stress simultaneously in the markets where AI infrastructure is expanding fastest. Utility interconnection queues in major US data center markets have extended dramatically, from timelines measured in months to timelines measured in years. In some competitive markets, new applicants are being told to expect five, six, or seven years before full-capacity interconnection is possible.</p>
+    <p>All three of those conditions are now under stress simultaneously in the markets where AI infrastructure is expanding fastest. Utility interconnection queues in major US data center markets have extended dramatically, from timelines measured in months to timelines measured in years.</p>
 
     <h2>What fuel cells actually offer</h2>
     <p>Stationary fuel cells, the kind Bloom Energy manufactures, are solid oxide devices that generate electricity through an electrochemical reaction rather than combustion. For data center applications, the relevant characteristics are:</p>
@@ -89,52 +87,49 @@
     <p>Managing that complexity requires electrical engineers who understand not just data center systems but also distributed generation integration, islanding behavior, transfer switching between generation sources, and the control systems that coordinate all of it. That intersection of competencies is rare, and demand for it is growing faster than supply.</p>
 
     <div class="post-cta">
-      <div class="post-cta__label">About VishvAI</div>
+      <span class="post-cta__label">About VishvAI</span>
       <p>VishvAI develops partnerships with innovative energy technology companies entering the AI data center market, and connects operators with electrical engineers who understand both power systems and data center environments. Based in Redmond, Washington.</p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="contact.html" class="btn btn--navy" style="padding: 10px 20px; font-size: 13px;">Explore a Partnership</a>
-        <a href="services.html" class="btn btn--outline" style="padding: 10px 20px; font-size: 13px; color: var(--navy); border-color: var(--border);">View Services</a>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <a href="contact.html" class="btn">Explore a Partnership</a>
+        <a href="services.html" class="btn btn-ghost">View Services</a>
       </div>
     </div>
 
     <div class="post-nav">
       <a href="blog.html">&larr; All Insights</a>
-      <a href="post-power-constraint.html">Read: Power Constraints &rarr;</a>
+      <a href="post-power-constraint.html">Next: Power Constraint &rarr;</a>
     </div>
   </div>
 
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand"><img src="logo.svg" alt="VishvAI" style="height: 32px;"><p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p></div>
-        <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="blog.html">Insights</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-        <div><h4>Services</h4><ul><li><a href="services.html">Engineering Talent</a></li><li><a href="services.html">EPC Support</a></li><li><a href="services.html">Energy Partnerships</a></li><li><a href="focus.html">Focus Areas</a></li></ul></div>
-        <div><h4>Connect</h4><ul><li><a href="careers.html">Join the Network</a></li><li><a href="tel:+14252688778">+1 (425) 268-8778</a></li><li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li><li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li></ul></div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.svg" alt="VishvAI" class="footer-logo"/>
+        <p>AI infrastructure engineering and energy partnership services, headquartered in Redmond, Washington.</p>
       </div>
-      <div class="footer__bottom"><span>&copy; 2026 VishvAI Inc. &middot; Redmond, Washington</span><span>Built for the AI infrastructure era</span></div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Company</h4><ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="blog.html">Insights</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Services</h4><ul>
+          <li><a href="services.html">Engineering Talent</a></li>
+          <li><a href="services.html">EPC Support</a></li>
+          <li><a href="services.html">Energy Partnerships</a></li>
+          <li><a href="focus.html">Focus Areas</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul>
+          <li><a href="careers.html">Join the Network</a></li>
+          <li><a href="tel:+14252688778">+1 (425) 268-8778</a></li>
+          <li><a href="mailto:info@vishvai.org">info@vishvai.org</a></li>
+          <li><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a></li>
+        </ul></div>
+      </div>
     </div>
+    <div class="footer-bottom"><div class="container">&copy; 2026 VishvAI Inc. &middot; Redmond, Washington &middot; Built for the AI infrastructure era</div></div>
   </footer>
-
-
-  <script>
-    (function () {
-      const toggle = document.querySelector('.nav__toggle');
-      const links = document.querySelector('.nav__links');
-      if (toggle && links) {
-        toggle.addEventListener('click', function () {
-          links.classList.toggle('is-open');
-          toggle.setAttribute('aria-expanded', links.classList.contains('is-open') ? 'true' : 'false');
-        });
-        links.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            links.classList.remove('is-open');
-            toggle.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-    })();
-  </script>
 
 </body>
 </html>
