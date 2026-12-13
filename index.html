@@ -19,110 +19,45 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <nav class="site-nav" aria-label="Primary"><a href="index.html" aria-current="page" class="active">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
+      <button class="menu" aria-expanded="false" aria-controls="primary" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='false')">Menu</button>
+      <nav id="primary" class="site-nav" aria-label="Primary"><a href="index.html" aria-current="page" class="active">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
 
-  <div class="page-hero hero-home">
-    <div class="container hero-layout">
-      <div class="hero-text">
-        <div class="lbl">AI Infrastructure &middot; Pacific Northwest</div>
-        <h1>The engineers powering <em>AI's energy layer</em></h1>
-        <p class="sub">AI infrastructure runs on power. VishvAI delivers specialized electrical engineering talent to data centers, EPC contractors, and energy innovators who cannot afford to wait.</p>
-        <div class="hero-btns">
-          <a href="contact.html" class="btn">Start a Conversation</a>
-          <a href="services.html" class="btn btn-ghost">View Services</a>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hv-card hv-card-1">
-          <div class="hv-dot hv-dot-green"></div>
-          <span>Grid Capacity</span>
-          <strong>100 MW</strong>
-        </div>
-        <div class="hv-card hv-card-2">
-          <div class="hv-dot hv-dot-blue"></div>
-          <span>Founded</span>
-          <strong>2026</strong>
-        </div>
-        <div class="hv-card hv-card-3">
-          <div class="hv-dot hv-dot-amber"></div>
-          <span>PNW Projects</span>
-          <strong>Active</strong>
-        </div>
-        <div class="hv-ring"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="stats-band">
-    <div class="container stats-grid">
-      <div class="stat"><div class="stat-val">EE</div><div class="stat-desc">Electrical engineers for data centers</div></div>
-      <div class="stat"><div class="stat-val">EPC</div><div class="stat-desc">Construction and commissioning support</div></div>
-      <div class="stat"><div class="stat-val">Power</div><div class="stat-desc">On-site generation and energy partnerships</div></div>
-      <div class="stat"><div class="stat-val">PNW</div><div class="stat-desc">Based in Redmond, Washington</div></div>
-    </div>
-  </div>
-
-  <div class="section">
+  <section class="summit">
     <div class="container">
-      <div class="lbl">What We Do</div>
-      <h2>Engineering capability for infrastructure that cannot go dark</h2>
-      <p style="max-width:640px;margin-bottom:2.5rem">Data centers near Microsoft, Amazon, and Google campuses are expanding fast. The constraint is not compute. It is power delivery, commissioning, and the engineers who make it work.</p>
-      <div class="grid-3">
-        <div class="card"><div class="card-icon">&#9889;</div><h3>Electrical Engineering Talent</h3><p>Experienced power systems engineers, HV specialists, and commissioning engineers placed with operators and EPC contractors who need them fast.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
-        <div class="card"><div class="card-icon">&#127959;</div><h3>Infrastructure Execution Support</h3><p>Project-level execution support for data center construction and EPC teams - commissioning, ramp-up, and operations staffing.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
-        <div class="card"><div class="card-icon">&#128267;</div><h3>Energy Technology Partnerships</h3><p>Commercial relationships between fuel cell, hydrogen, and storage companies and the infrastructure operators deploying them.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
-      </div>
+      <div class="lbl">Redmond, Washington</div>
+      <h1>Engineering the<br>power behind <em>AI.</em></h1>
+      <p>We connect data center teams with electrical engineers who take power systems from design through commissioning.</p>
+      <div class="hero-btns"><a class="btn" href="contact.html">Discuss a project</a><a class="btn btn-ghost" href="careers.html">Explore careers</a></div>
     </div>
-  </div>
-
-  <div class="section section-alt">
-    <div class="container">
-      <div class="lbl">Why Now</div>
-      <h2>The Pacific Northwest is the center of the AI infrastructure buildout</h2>
-      <p style="max-width:640px;margin-bottom:2.5rem">Microsoft, Amazon, and Google are expanding data center capacity within miles of our base in Redmond, Washington. Each megawatt of new capacity requires electrical engineers and the talent supply has not kept pace.</p>
-      <div class="grid-3">
-        <div class="card"><h3>Power is the bottleneck</h3><p>High-voltage electrical engineering expertise is the single most constrained capability in modern data center development and operations.</p></div>
-        <div class="card"><h3>Energy is evolving fast</h3><p>Fuel cells, hydrogen, and distributed storage are moving from pilot to production at AI campuses. Operators need engineers who understand both IT and energy systems.</p></div>
-        <div class="card"><h3>Talent is the gap</h3><p>Traditional staffing firms do not understand infrastructure deeply enough. VishvAI is built specifically for this intersection: power systems meets AI buildout.</p></div>
-      </div>
+  </section>
+  <section class="section container offerings">
+    <div class="lbl">Our services</div>
+    <h2>From grid connection to commissioning</h2>
+    <div class="grid-3">
+      <a href="services.html#talent"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32"><path d="M3 27V16h6v11M13 27V5h6v22M23 27V11h6v16M1 27h30" stroke="currentColor" stroke-width="1.7" fill="none"/></svg><h3>Engineering talent</h3><p>Find power systems specialists for high-voltage design, protection and testing.</p><span class="read">Explore service</span></a>
+      <a href="services.html#epc"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32"><path d="M2 10l14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7" stroke="currentColor" stroke-width="1.7" fill="none"/></svg><h3>Construction support</h3><p>Bring electrical expertise to construction teams for field coordination, testing and startup.</p><span class="read">Explore service</span></a>
+      <a href="services.html#energy"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 32 32"><path d="M18 2L5 19h9l-1 11 14-18h-10z" stroke="currentColor" stroke-width="1.7" fill="none"/></svg><h3>Energy partnerships</h3><p>Explore on-site generation and storage options for campuses facing grid constraints.</p><span class="read">Explore service</span></a>
     </div>
-  </div>
-
-  <div class="section">
-    <div class="container">
-      <div class="lbl">Interactive Simulator</div>
-      <h2>Can you build the perfect data center power stack?</h2>
-      <p style="max-width:580px;margin-bottom:1.5rem">Mix grid, fuel cells, solar, hydrogen, and battery storage to hit 100MW. Score your carbon footprint, uptime reliability, and cost. The same tradeoffs real operators face every day.</p>
-      <a href="game.html" class="btn">Play the Simulator &#9889;</a>
-    </div>
-  </div>
-
-  <div class="section section-alt">
-    <div class="container">
-      <div class="lbl">Our Trajectory</div>
-      <h2>From engineering capability to infrastructure platform</h2>
-      <p style="max-width:580px;margin-bottom:2.5rem">We start where demand is urgent. We build toward something much larger.</p>
-      <div class="grid-3">
-        <div class="card card-numbered"><div class="card-num">1</div><h3>Electrical Engineering Talent - Now</h3><p>Match experienced and emerging electrical engineers with data centers, EPC contractors, and energy operators across the Pacific Northwest and nationally.</p></div>
-        <div class="card card-numbered"><div class="card-num">2</div><h3>Energy Technology Partnerships - Building</h3><p>Develop commercial relationships with fuel cell, hydrogen, and distributed energy companies entering the AI infrastructure market.</p></div>
-        <div class="card card-numbered"><div class="card-num">3</div><h3>Infrastructure Intelligence Platform - Horizon</h3><p>Combine talent, partnerships, and operational data to build analytics and advisory services that help operators make better power decisions at scale.</p></div>
-      </div>
-    </div>
-  </div>
-
+  </section>
+  <section class="lab"><div class="container">
+    <div><div class="lbl">Interactive simulator</div><h2>How would you power a 100 MW data center?</h2>
+    <p>Balance cost, reliability and carbon emissions across four campus scenarios.</p>
+    <a class="btn" href="game.html">Launch simulator</a></div>
+    <div class="wave" aria-hidden="true"></div>
+  </div></section>
   <div class="section">
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.75rem;flex-wrap:wrap;gap:1rem">
         <div><div class="lbl">Latest Insights</div><h2 style="margin-bottom:0">Clear thinking on AI infrastructure power</h2></div>
-        <a href="blog.html" class="read">All Insights &rarr;</a>
+        <a href="blog.html" class="read">All Insights</a>
       </div>
       <div class="grid-3">
-        <a href="post-power-constraint.html" class="card" style="display:block;text-decoration:none"><div class="meta"><span class="tag">Infrastructure</span><span class="date">March 2026</span></div><h3>Why Power Availability Is Now the Critical Constraint on AI Growth</h3><p style="font-size:.87rem;color:#475569">Grid interconnection timelines, on-site generation, and facility readiness now shape AI expansion decisions as much as GPU supply does.</p><span class="read">Read &rarr;</span></a>
-        <a href="post-ee-partners.html" class="card" style="display:block;text-decoration:none"><div class="meta"><span class="tag">Talent</span><span class="date">February 2026</span></div><h3>What Data Center Teams Should Look for in Electrical Engineering Partners</h3><p style="font-size:.87rem;color:#475569">Delivery quality, commissioning confidence, and schedule risk depend heavily on who your engineers are.</p><span class="read">Read &rarr;</span></a>
-        <a href="post-fuel-cells.html" class="card" style="display:block;text-decoration:none"><div class="meta"><span class="tag">Energy</span><span class="date">January 2026</span></div><h3>Fuel Cells at the Data Center Gate: What the Bloom / Brookfield Deal Signals</h3><p style="font-size:.87rem;color:#475569">A $5B commitment to fuel cell power for AI data centers signals that distributed generation has crossed a credibility threshold.</p><span class="read">Read &rarr;</span></a>
+        <a href="post-power-constraint.html" class="card" style="display:block;text-decoration:none"><div class="meta"><span class="tag">Infrastructure</span><span class="date">March 2026</span></div><h3>Why Power Availability Is Now the Critical Constraint on AI Growth</h3><p style="font-size:.87rem;color:#475569">Grid interconnection timelines, on-site generation, and facility readiness now shape AI expansion decisions as much as GPU supply does.</p><span class="read">Read</span></a>
+        <a href="post-ee-partners.html" class="card" style="display:block;text-decoration:none"><div class="meta"><span class="tag">Talent</span><span class="date">February 2026</span></div><h3>What Data Center Teams Should Look for in Electrical Engineering Partners</h3><p style="font-size:.87rem;color:#475569">Delivery quality, commissioning confidence, and schedule risk depend heavily on who your engineers are.</p><span class="read">Read</span></a>
+        <a href="post-fuel-cells.html" class="card" style="display:block;text-decoration:none"><div class="meta"><span class="tag">Energy</span><span class="date">January 2026</span></div><h3>Fuel Cells at the Data Center Gate: What the Bloom / Brookfield Deal Signals</h3><p style="font-size:.87rem;color:#475569">A $5B commitment to fuel cell power for AI data centers signals that distributed generation has crossed a credibility threshold.</p><span class="read">Read</span></a>
       </div>
     </div>
   </div>
