@@ -8,55 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
   
+  <link rel="canonical" href="https://vishvai.org/contact.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="VishvAI | Contact"/>
+  <meta property="og:description" content="Contact VishvAI about engineering talent, EPC execution support, or energy technology partnerships."/>
+  <meta property="og:url" content="https://vishvai.org/contact.html"/>
+  <link rel="stylesheet" href="system.css"/>
+  <script defer src="ui.js"></script>
 </head>
-<body>
+<body class="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <nav class="site-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta active">Contact Us</a></nav>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="primary">Menu</button>
+      <nav id="primary" class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">Simulator</a><a href="contact.html" aria-current="page" class="nav-cta active">Contact Us</a></nav>
     </div>
   </header>
-
-  <div class="page-hero">
-    <div class="container">
-      <div class="lbl">Contact</div>
-      <h1>Let's talk about your infrastructure needs.</h1>
-      <p class="sub">VishvAI is interested in conversations with data center operators, EPC contractors, energy technology companies, and electrical engineers looking for their next opportunity.</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
-
-        <div>
-          <div class="lbl" style="margin-bottom:1.25rem">What we want to hear about</div>
-          <div style="display:grid;gap:1rem">
-            <div class="card" style="padding:1.4rem"><h3 style="font-size:.97rem;margin-bottom:.4rem">&#9889; Engineering talent needs</h3><p style="font-size:.87rem;color:#475569;margin:0">You need electrical engineers for a data center project, campus expansion, commissioning engagement, or ongoing operations.</p></div>
-            <div class="card" style="padding:1.4rem"><h3 style="font-size:.97rem;margin-bottom:.4rem">&#127959; EPC and construction support</h3><p style="font-size:.87rem;color:#475569;margin:0">You are building or retrofitting data center infrastructure and need engineering execution support - design review, commissioning management, or documentation.</p></div>
-            <div class="card" style="padding:1.4rem"><h3 style="font-size:.97rem;margin-bottom:.4rem">&#127774; Energy technology partnership</h3><p style="font-size:.87rem;color:#475569;margin:0">You have a fuel cell, hydrogen, storage, or distributed generation product relevant to AI data center power and want to explore a commercial pathway to infrastructure buyers.</p></div>
-            <div class="card" style="padding:1.4rem"><h3 style="font-size:.97rem;margin-bottom:.4rem">&#128101; Join the talent network</h3><p style="font-size:.87rem;color:#475569;margin:0">You are an experienced EE or recent graduate interested in data center and energy infrastructure work. See the <a href="careers.html" style="color:var(--blue)">Careers page</a> for more detail.</p></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="lbl" style="margin-bottom:1.25rem">Get in touch</div>
-          <div style="background:var(--navy2);border:1px solid #E2E8F0;border-radius:14px;padding:2rem;margin-bottom:1.5rem">
-            <div style="margin-bottom:1.5rem"><div class="lbl" style="margin-bottom:.4rem">General Inquiries</div><a href="mailto:info@vishvai.org" style="font-size:1.1rem;color:#0F172A;font-weight:500;display:block;margin-bottom:.2rem">info@vishvai.org</a><p style="font-size:.85rem;color:#475569;margin:0">Clients, partners, and general questions</p></div>
-            <div style="margin-bottom:1.5rem;padding-top:1.5rem;border-top:1px solid #E2E8F0"><div class="lbl" style="margin-bottom:.4rem">Engineering Talent</div><a href="mailto:jobs@vishvai.org" style="font-size:1.1rem;color:#0F172A;font-weight:500;display:block;margin-bottom:.2rem">jobs@vishvai.org</a><p style="font-size:.85rem;color:#475569;margin:0">Engineers and candidates</p></div>
-            <div style="margin-bottom:1.5rem;padding-top:1.5rem;border-top:1px solid #E2E8F0"><div class="lbl" style="margin-bottom:.4rem">Phone</div><a href="tel:+14252688778" style="font-size:1.1rem;color:#0F172A;font-weight:500;display:block;margin-bottom:.2rem">+1 (425) 268-8778</a><p style="font-size:.85rem;color:#475569;margin:0">Pacific Time - business hours</p></div>
-            <div style="padding-top:1.5rem;border-top:1px solid #E2E8F0"><div class="lbl" style="margin-bottom:.4rem">Location</div><p style="font-size:1rem;color:#0F172A;font-weight:500;margin-bottom:.2rem">Redmond, Washington</p><p style="font-size:.85rem;color:#475569;margin:0">Adjacent to the Microsoft global campus. Serving the Pacific Northwest and nationally.</p></div>
-          </div>
-          <div style="display:flex;gap:1rem;flex-wrap:wrap">
-            <a href="mailto:info@vishvai.org" class="btn" style="flex:1;text-align:center">Email VishvAI</a>
-            <a href="mailto:jobs@vishvai.org" class="btn btn-ghost" style="flex:1;text-align:center;border:1.5px solid var(--blue)">Engineering Roles</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
+  <main id="main" tabindex="-1">
+<header class="intro"><div class="container"><div><div class="lbl">Contact</div><h1>Let’s talk power</h1><p>Choose a topic to start an email with the right team. You can review it in your email app before sending.</p></div><img src="signal-6.svg" alt="" class="signal"></div></header><div class="container spread"><div class="directory"><section><h2>What brings you here?</h2><a id="hiring" href="mailto:info@vishvai.org?subject=Engineering%20talent"><strong>Hiring engineers</strong><span>Include the role, location and start date.</span><b>Start email</b></a><a id="construction" href="mailto:info@vishvai.org?subject=Construction%20support"><strong>Construction support</strong><span>Tell us the project phase and upcoming milestones.</span><b>Start email</b></a><a id="partner" href="mailto:info@vishvai.org?subject=Energy%20partnership"><strong>Energy partnerships</strong><span>Share your technology, capacity and deployment history.</span><b>Start email</b></a><a id="careers" href="mailto:jobs@vishvai.org?subject=Talent%20network"><strong>Joining the network</strong><span>Attach your resume and include your discipline.</span><b>Start email</b></a></section><aside><h2>Direct contact</h2><div><small>General inquiries</small><a href="mailto:info@vishvai.org">info@vishvai.org</a><button type="button" data-copy="info@vishvai.org" aria-label="Copy info@vishvai.org">Copy</button></div><div><small>Careers</small><a href="mailto:jobs@vishvai.org">jobs@vishvai.org</a><button type="button" data-copy="jobs@vishvai.org" aria-label="Copy jobs@vishvai.org">Copy</button></div><div><small>Pacific Time · Business hours</small><a href="tel:+14252688778">+1 (425) 268-8778</a></div><p>Redmond, Washington</p><span role="status"></span></aside></div></div>
+</main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -71,9 +42,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul></div>
         <div class="footer-col"><h4>Services</h4><ul>
-          <li><a href="services.html">Engineering Talent</a></li>
-          <li><a href="services.html">EPC Support</a></li>
-          <li><a href="services.html">Energy Partnerships</a></li>
+          <li><a href="services.html#talent">Engineering Talent</a></li>
+          <li><a href="services.html#epc">EPC Support</a></li>
+          <li><a href="services.html#energy">Energy Partnerships</a></li>
           <li><a href="focus.html">Focus Areas</a></li>
         </ul></div>
         <div class="footer-col"><h4>Connect</h4><ul>

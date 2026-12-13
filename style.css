@@ -349,3 +349,66 @@ h3 {
 .hv-card-1 { top: 20px; left: 10px; }
 .hv-card-2 { top: 50%; right: 0; transform: translateY(-50%); }
 .hv-card-3 { bottom: 20px; left: 30px; }
+
+/* Keep navigation and section links accessible at narrow widths. */
+.header-inner { padding-inline: 1rem; }
+.skip-link { position: fixed; top: 0; left: 1rem; z-index: 200; transform: translateY(-120%); padding: .75rem; background: white; color: var(--navy); }
+.skip-link:focus { transform: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; box-shadow: 0 0 0 3px white; }
+html { scroll-padding-top: 7rem; }
+@media (max-width: 68rem) {
+  .site-header { position: static; }
+  html { scroll-padding-top: 1rem; }
+  .site-nav { gap: .4rem 1rem; }
+  .site-nav a { padding-block: .45rem; }
+}
+
+:root{--blue:#087568;--blue-d:#04564e;--blue-bg:#e4f5f1;--navy:#071f2b;--navy2:#071f2b;--font-d:var(--font-s)}
+.container{max-width:1260px;padding-inline:5%}
+.header-inner{padding-block:1.1rem}
+.site-nav a{font-size:.9rem}
+.site-nav .nav-cta,.site-nav .nav-cta:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.menu{display:none;background:white;padding:.6rem 1rem;border:1px solid #abb;border-radius:4px;font:inherit}
+.summit,.page-hero{background:linear-gradient(90deg,#041924 2%,#041924ef 30%,#04192400 67%),url(cascade.svg) center center/cover;color:white}
+.page-hero:before,.page-hero:after{display:none}
+.summit{padding:clamp(5rem,8vw,9rem) 0}
+.summit h1,.page-hero h1{color:white;font:600 clamp(3rem,5.6vw,5.6rem)/1.04 var(--font-s);letter-spacing:-.055em}
+.page-hero h1{font-size:clamp(2rem,4vw,4rem);max-width:58%}
+.summit em,.page-hero h1 em,.lab .lbl,.summit .lbl,.page-hero .lbl{color:#86ebd2;font-style:normal}
+.lbl{font-size:.82rem;display:flex;align-items:center;gap:.8rem}
+.lbl:before{content:"";width:2rem;height:2px;background:currentColor}
+.summit p,.page-hero .sub,.lab p{color:#e1eeee;max-width:min(47%,31rem);font-size:1.14rem;margin:1.5rem 0 2rem;line-height:1.6}
+.summit .btn,.lab .btn{background:#88ebce;color:#06232a;border:1px solid transparent}
+.summit .btn-ghost{background:transparent;color:white;border-color:#aac4c6}
+.summit .btn:hover,.lab .btn:hover{background:white;color:#071f2b}
+h2{letter-spacing:-.04em;font-size:clamp(2rem,3.3vw,3rem);line-height:1.14}
+.offerings .grid-3{margin-top:2.5rem;gap:2rem}
+.offerings a{border-top:1px solid #b5ccca;padding:2rem 0;display:flex;align-items:start;flex-direction:column}
+.offerings a:hover{border-color:var(--blue)}
+.offerings h3{font-size:1.35rem;margin-top:1.5rem;letter-spacing:-.03em}
+.offerings p{color:var(--slate);margin-bottom:1.25rem}
+.offerings .read{margin-top:auto}
+.lab{background:#092b37;color:white;overflow:hidden}
+.lab .container{display:grid;grid-template-columns:55% 45%;padding-block:4.5rem}
+.lab h2{color:white}
+.lab p{max-width:95%}
+.wave{background:repeating-radial-gradient(ellipse at center,transparent 0 7px,#71edd4 8px,transparent 9px 13px);transform:rotate(-32deg) scale(1.4,.76);mask-image:radial-gradient(black,transparent 72%)}
+.card{border-radius:6px}
+@media(max-width:74rem){
+.header-inner{flex-wrap:wrap}
+.menu{display:block}
+.site-nav{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.menu[aria-expanded=false]+nav{display:none}
+.site-header{position:static}
+}
+@media(max-width:760px){
+.summit,.page-hero{background:linear-gradient(#041924 43%,transparent 77%),url(cascade.svg) right bottom/auto 55% no-repeat,#041924;padding:3rem 0 15rem}
+.summit h1{font-size:9.8vw}
+.summit p,.page-hero h1,.page-hero .sub{max-width:100%}
+.hero-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.summit .btn{font-size:.9rem;padding:.8rem}
+.lab .container,.offerings .grid-3{display:block}
+}
+
+@media(min-width:761px){.summit,.page-hero{background-position:70% center;background-image:linear-gradient(90deg,#041924 2%,#041924ef 30%,#041924aa 49%,transparent 68%),url(cascade.svg)}}
+@media(max-width:760px){.summit,.page-hero{background-size:100% 100%,auto 21rem;background-image:linear-gradient(#041924 calc(100% - 21rem),transparent calc(100% - 12rem)),url(cascade.svg)}}

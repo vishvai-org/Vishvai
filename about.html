@@ -8,53 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
   
+  <link rel="canonical" href="https://vishvai.org/about.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="VishvAI | About"/>
+  <meta property="og:description" content="VishvAI is built to serve the AI infrastructure market from the energy and power side - not the software side."/>
+  <meta property="og:url" content="https://vishvai.org/about.html"/>
+  <link rel="stylesheet" href="system.css"/>
+  <script defer src="ui.js"></script>
 </head>
-<body>
+<body class="about">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <nav class="site-nav"><a href="index.html">Home</a><a href="about.html" class="active">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="primary">Menu</button>
+      <nav id="primary" class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html" aria-current="page" class="active">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
-
-  <div class="page-hero">
-    <div class="container">
-      <div class="lbl">About VishvAI</div>
-      <h1>AI may drive demand, but energy is the foundation layer.</h1>
-      <p class="sub">VishvAI is built to participate in the AI market from the energy and infrastructure side - not the traditional software services side.</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="container">
-      <div style="max-width:720px;margin-bottom:3rem">
-        <div class="lbl">Our Thesis</div>
-        <h2>The real bottleneck is not only compute. It is power, readiness, and execution.</h2>
-        <p>As AI infrastructure expands, the challenge is no longer just software and chips. The real bottlenecks include power availability, energy systems, electrical engineering capability, and implementation models that can support high-growth digital environments.</p>
-        <p>Every megawatt of new AI data center capacity requires electrical engineers. The talent supply has not kept pace with the build rate. That gap is where VishvAI operates.</p>
-      </div>
-      <div class="grid-3" style="margin-bottom:3rem">
-        <div class="card"><div class="lbl">Where we start</div><h3>Engineering Talent</h3><p>Specialized electrical engineering placement for data centers, EPC contractors, and energy operators. Pacific Northwest focus, national reach.</p></div>
-        <div class="card"><div class="lbl">Where we are building</div><h3>Energy Partnerships</h3><p>Commercial relationships with fuel cell, hydrogen, and distributed energy companies whose technology addresses the power constraints AI operators actually face.</p></div>
-        <div class="card"><div class="lbl">Where we are going</div><h3>Infrastructure Platform</h3><p>The talent network, client relationships, and energy partnerships compound into an infrastructure intelligence platform - analytics and advisory for operators making power decisions at scale.</p></div>
-      </div>
-      <div class="card card-teal" style="max-width:760px">
-        <div class="lbl">How we enter the market</div>
-        <h2 style="font-size:1.4rem;margin-bottom:.75rem">Support immediate infrastructure needs first, then expand.</h2>
-        <p>VishvAI is not trying to look like a staffing agency that wants to become a technology company. We are building an infrastructure company that starts where demand is most urgent - specialized engineering talent - while developing the partnerships and platform capabilities that will define the business long-term.</p>
-        <p style="margin-bottom:0">The entry point is practical. The destination is considerably larger.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="cta-band">
-    <div class="container">
-      <h2>Want to understand the opportunity?</h2>
-      <p>Whether you are a potential client, an engineer, or an energy company - we are at an early stage and the right conversations matter most right now.</p>
-      <a href="contact.html" class="btn">Start a Conversation</a>
-    </div>
-  </div>
-
+  <main id="main" tabindex="-1">
+<header class="intro"><div class="container"><div><div class="lbl">About VishvAI</div><h1>The people behind the power</h1><p>Based in Redmond, Washington, VishvAI connects electrical engineers and energy providers with the teams building AI infrastructure.</p></div><img src="signal-3.svg" alt="" class="signal"></div></header><div class="container spread"><section class="pair"><div><div class="lbl">Our perspective</div><h2>A campus needs power before it can run a single workload.</h2></div><div><p>Securing utility capacity is only the beginning. Someone has to specify the electrical equipment, coordinate construction and test how the systems respond when a component fails.</p><p>We start with the engineers who do that work, in the Pacific Northwest and across the country.</p><a class="btn" href="focus.html">See who we serve</a></div></section></div><section class="panorama"><div class="container"><div class="lbl">Pacific Northwest</div><h2>Redmond, Washington</h2></div></section><div class="container spread"><section class="pair"><h2>How we work</h2><div class="folds"><details open><summary>Define the assignment</summary><p>We start with the facility, project phase, schedule and electrical systems that need attention.</p></details><details ><summary>Match the experience</summary><p>We look for engineers who have worked on comparable systems and understand the demands of live facilities.</p></details><details ><summary>Explore new power options</summary><p>We also work with energy providers to explore whether fuel cells, storage and distributed generation fit an operator’s requirements.</p></details></div></section></div><section class="closing"><div class="container"><h2>Where we’re headed</h2><a class="btn" href="mission.html">Read our mission</a></div></section>
+</main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -69,9 +42,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul></div>
         <div class="footer-col"><h4>Services</h4><ul>
-          <li><a href="services.html">Engineering Talent</a></li>
-          <li><a href="services.html">EPC Support</a></li>
-          <li><a href="services.html">Energy Partnerships</a></li>
+          <li><a href="services.html#talent">Engineering Talent</a></li>
+          <li><a href="services.html#epc">EPC Support</a></li>
+          <li><a href="services.html#energy">Energy Partnerships</a></li>
           <li><a href="focus.html">Focus Areas</a></li>
         </ul></div>
         <div class="footer-col"><h4>Connect</h4><ul>
