@@ -3,83 +3,103 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>VishvAI | AI Infrastructure Engineering</title>
+  <title>Data Center Electrical Engineering Staffing | VishvAI</title>
   <meta name="description" content="VishvAI places specialized electrical engineers with data centers, EPC contractors, and energy companies across the Pacific Northwest and nationally."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
   
+  <link rel="canonical" href="https://vishvai.org/"/>
+  <style>
+    .menu-toggle {display:none}
+    :focus-visible {outline:3px solid #b45309;outline-offset:4px}
+    .hero-home {padding:clamp(3rem,6vw,6rem) 0}
+    .hero-home h1 {font-size:clamp(2.25rem,4.5vw,4rem);text-wrap:balance}
+    .hero-home .hero-btns {gap:.75rem}
+    .hero-home .btn {text-align:center}
+    .footer-col a {overflow-wrap:anywhere}
+    @media(max-width:1050px){
+      .menu-toggle {display:block;background:white;color:#14365c;border:1px solid #b5c5da;border-radius:6px;padding:.7rem 1rem;font:inherit}
+      .site-nav {width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.25rem}
+      .site-nav a {padding:.8rem}
+      .menu-toggle[aria-expanded="false"] + nav {display:none}
+      .hero-layout {grid-template-columns:1fr}
+      .hero-visual {display:none}
+    }
+    @media(max-width:520px){
+      .hero-btns a {width:100%}
+      .logo {max-width:45vw}
+      .section {padding:3rem 0}
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <nav class="site-nav"><a href="index.html" class="active">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
+      <nav id="navigation" aria-label="Main" class="site-nav"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
+  <script>
+    const nav = document.getElementById('navigation');
+    const toggle = document.createElement('button');
+    toggle.className = 'menu-toggle';
+    toggle.textContent = 'Menu';
+    toggle.setAttribute('aria-controls', nav.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    nav.before(toggle);
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    nav.parentElement.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.offsetWidth) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  </script>
+  <main>
 
   <div class="page-hero hero-home">
     <div class="container hero-layout">
       <div class="hero-text">
         <div class="lbl">AI Infrastructure &middot; Pacific Northwest</div>
-        <h1>The engineers powering <em>AI's energy layer</em></h1>
-        <p class="sub">AI infrastructure runs on power. VishvAI delivers specialized electrical engineering talent to data centers, EPC contractors, and energy innovators who cannot afford to wait.</p>
+        <h1>Electrical engineers for <em>AI data centers</em></h1>
+        <p class="sub">VishvAI connects data center operators and construction teams with engineers who design power systems, commission equipment and keep facilities running.</p>
         <div class="hero-btns">
-          <a href="contact.html" class="btn">Start a Conversation</a>
-          <a href="services.html" class="btn btn-ghost">View Services</a>
+          <a href="contact.html" class="btn">Hire engineers</a>
+          <a href="careers.html" class="btn btn-ghost">Join our engineer network</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="hv-card hv-card-1">
           <div class="hv-dot hv-dot-green"></div>
-          <span>Grid Capacity</span>
-          <strong>100 MW</strong>
+          <span>Design</span>
+          <strong>Power systems</strong>
         </div>
         <div class="hv-card hv-card-2">
           <div class="hv-dot hv-dot-blue"></div>
-          <span>Founded</span>
-          <strong>2026</strong>
+          <span>Testing</span>
+          <strong>Commissioning</strong>
         </div>
         <div class="hv-card hv-card-3">
           <div class="hv-dot hv-dot-amber"></div>
-          <span>PNW Projects</span>
-          <strong>Active</strong>
+          <span>Operations</span>
+          <strong>Reliability</strong>
         </div>
         <div class="hv-ring"></div>
       </div>
     </div>
   </div>
 
-  <div class="stats-band">
-    <div class="container stats-grid">
-      <div class="stat"><div class="stat-val">3x</div><div class="stat-desc">Surge in EE demand at data centers since 2022</div></div>
-      <div class="stat"><div class="stat-val">#1</div><div class="stat-desc">Hardest-to-fill role in infrastructure: high-voltage electrical engineers</div></div>
-      <div class="stat"><div class="stat-val">$5B</div><div class="stat-desc">Bloom Energy / Brookfield deal for AI data center fuel cells, 2025</div></div>
-      <div class="stat"><div class="stat-val">PNW</div><div class="stat-desc">Microsoft, Amazon, Google - all headquartered in our backyard</div></div>
-    </div>
-  </div>
-
   <div class="section">
     <div class="container">
       <div class="lbl">What We Do</div>
-      <h2>Engineering capability for infrastructure that cannot go dark</h2>
-      <p style="max-width:640px;margin-bottom:2.5rem">Data centers near Microsoft, Amazon, and Google campuses are expanding fast. The constraint is not compute. It is power delivery, commissioning, and the engineers who make it work.</p>
+      <h2>How we support your project</h2>
+      <p style="max-width:640px;margin-bottom:2.5rem">Tell us where the project is, when you need people on site and which systems they’ll work on.</p>
       <div class="grid-3">
-        <div class="card"><div class="card-icon">&#9889;</div><h3>Electrical Engineering Talent</h3><p>Experienced power systems engineers, HV specialists, and commissioning engineers placed with operators and EPC contractors who need them fast.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
-        <div class="card"><div class="card-icon">&#127959;</div><h3>Infrastructure Execution Support</h3><p>Project-level execution support for data center construction and EPC teams - commissioning, ramp-up, and operations staffing.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
-        <div class="card"><div class="card-icon">&#128267;</div><h3>Energy Technology Partnerships</h3><p>Commercial relationships between fuel cell, hydrogen, and storage companies and the infrastructure operators deploying them.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section section-alt">
-    <div class="container">
-      <div class="lbl">Why Now</div>
-      <h2>The Pacific Northwest is the center of the AI infrastructure buildout</h2>
-      <p style="max-width:640px;margin-bottom:2.5rem">Microsoft, Amazon, and Google are expanding data center capacity within miles of our base in Redmond, Washington. Each megawatt of new capacity requires electrical engineers and the talent supply has not kept pace.</p>
-      <div class="grid-3">
-        <div class="card"><h3>Power is the bottleneck</h3><p>High-voltage electrical engineering expertise is the single most constrained capability in modern data center development and operations.</p></div>
-        <div class="card"><h3>Energy is evolving fast</h3><p>Fuel cells, hydrogen, and distributed storage are moving from pilot to production at AI campuses. Operators need engineers who understand both IT and energy systems.</p></div>
-        <div class="card"><h3>Talent is the gap</h3><p>Traditional staffing firms do not understand infrastructure deeply enough. VishvAI is built specifically for this intersection: power systems meets AI buildout.</p></div>
+        <div class="card"><h3>Electrical Engineering Talent</h3><p>Experienced power systems engineers, HV specialists, and commissioning engineers placed with operators and EPC contractors who need them fast.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
+        <div class="card"><h3>Infrastructure Execution Support</h3><p>Project-level execution support for data center construction and EPC teams - commissioning, ramp-up, and operations staffing.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
+        <div class="card"><h3>Energy Technology Partnerships</h3><p>Commercial relationships between fuel cell, hydrogen, and storage companies and the infrastructure operators deploying them.</p><a href="services.html" class="read">Learn more &rarr;</a></div>
       </div>
     </div>
   </div>
@@ -88,8 +108,8 @@
     <div class="container">
       <div class="lbl">Interactive Simulator</div>
       <h2>Can you build the perfect data center power stack?</h2>
-      <p style="max-width:580px;margin-bottom:1.5rem">Mix grid, fuel cells, solar, hydrogen, and battery storage to hit 100MW. Score your carbon footprint, uptime reliability, and cost. The same tradeoffs real operators face every day.</p>
-      <a href="game.html" class="btn">Play the Simulator &#9889;</a>
+      <p style="max-width:580px;margin-bottom:1.5rem">Mix grid, fuel cells, solar, hydrogen, and battery storage to hit 100 MW. Score your carbon footprint, uptime reliability, and cost. The same tradeoffs real operators face every day.</p>
+      <a href="game.html" class="btn">Try the simulator</a>
     </div>
   </div>
 
@@ -128,6 +148,7 @@
     </div>
   </div>
 
+  </main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
