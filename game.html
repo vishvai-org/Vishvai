@@ -45,14 +45,21 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .cta-card{margin-top:1.5rem;background:rgba(100,255,218,.04);border:1px solid rgba(100,255,218,.15);border-radius:12px;padding:1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .cta-card p{font-size:.93rem;line-height:1.65;max-width:500px;margin:0}
 </style>
+  <link rel="canonical" href="https://vishvai.org/game.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Power Your Data Center - VishvAI"/>
+  <meta property="og:description" content="Mix energy sources to power a 100MW AI data center. Balance carbon, uptime, cost, and grid independence."/>
+  <meta property="og:url" content="https://vishvai.org/game.html"/>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <nav class="site-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html" class="active">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
+      <nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html" aria-current="page" class="active">&#9889;&nbsp;Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
+  <main id="main" tabindex="-1">
 
   <div class="page-hero">
     <div class="container">
@@ -67,21 +74,21 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
       <div class="lbl" style="margin-bottom:.75rem">Scenario:</div>
       <div class="tabs">
-        <button class="tab active" data-s="greenfield">Greenfield Campus</button>
-        <button class="tab" data-s="retrofit">Retrofit Colo</button>
-        <button class="tab" data-s="offgrid">Off-Grid AI Campus</button>
-        <button class="tab" data-s="constrained">Grid Constrained</button>
+        <button class="tab active" aria-pressed="true" data-s="greenfield">Greenfield Campus</button>
+        <button class="tab" aria-pressed="false" data-s="retrofit">Retrofit Colo</button>
+        <button class="tab" aria-pressed="false" data-s="offgrid">Off-Grid AI Campus</button>
+        <button class="tab" aria-pressed="false" data-s="constrained">Grid Constrained</button>
       </div>
 
       <div class="sim-grid">
         <div>
           <div class="lbl">Energy Mix - drag to allocate megawatts</div>
           <div class="mw-row"><span class="mw-big" id="total-mw">0</span><span class="mw-of">/ 100 MW allocated</span></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#128268; Utility Grid</span><span class="e-mw"><span id="v-grid">0</span> MW</span></div><div class="e-tags"><span class="etag">Moderate Carbon</span><span class="etag">Low Cost</span><span class="etag">Queue Risk</span></div><input type="range" id="s-grid" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#9889; Fuel Cells</span><span class="e-mw"><span id="v-fuel">0</span> MW</span></div><div class="e-tags"><span class="etag">Low Carbon</span><span class="etag">High Uptime</span><span class="etag">Med Cost</span></div><input type="range" id="s-fuel" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#9728;&#65039; Solar PV</span><span class="e-mw"><span id="v-solar">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Low Cost</span><span class="etag">Intermittent</span></div><input type="range" id="s-solar" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#128167; Green Hydrogen</span><span class="e-mw"><span id="v-hydro">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Storage Capable</span><span class="etag">High Cost</span></div><input type="range" id="s-hydro" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#128267; Battery Storage</span><span class="e-mw"><span id="v-batt">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Grid Firming</span><span class="etag">Med Cost</span></div><input type="range" id="s-batt" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">&#128268; Utility Grid</span><span class="e-mw"><span id="v-grid">0</span> MW</span></div><div class="e-tags"><span class="etag">Moderate Carbon</span><span class="etag">Low Cost</span><span class="etag">Queue Risk</span></div><input type="range" id="s-grid" aria-label="Utility grid in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">&#9889; Fuel Cells</span><span class="e-mw"><span id="v-fuel">0</span> MW</span></div><div class="e-tags"><span class="etag">Low Carbon</span><span class="etag">High Uptime</span><span class="etag">Med Cost</span></div><input type="range" id="s-fuel" aria-label="Fuel cells in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">&#9728;&#65039; Solar PV</span><span class="e-mw"><span id="v-solar">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Low Cost</span><span class="etag">Intermittent</span></div><input type="range" id="s-solar" aria-label="Solar PV in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">&#128167; Green Hydrogen</span><span class="e-mw"><span id="v-hydro">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Storage Capable</span><span class="etag">High Cost</span></div><input type="range" id="s-hydro" aria-label="Green hydrogen in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">&#128267; Battery Storage</span><span class="e-mw"><span id="v-batt">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Grid Firming</span><span class="etag">Med Cost</span></div><input type="range" id="s-batt" aria-label="Battery storage in megawatts" min="0" max="100" value="0"/></div>
           <button class="reset-btn" id="reset-btn">&#8635; Reset</button>
         </div>
         <div>
@@ -146,10 +153,11 @@ function update(){
   document.getElementById("tip").innerHTML="<strong>Tip:</strong> "+SC[scenario].tip;
 }
 ["grid","fuel","solar","hydro","batt"].forEach(k=>document.getElementById("s-"+k).addEventListener("input",update));
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");scenario=b.dataset.s;update();}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");scenario=b.dataset.s;update();}));
 document.getElementById("reset-btn").addEventListener("click",()=>{["grid","fuel","solar","hydro","batt"].forEach(k=>document.getElementById("s-"+k).value=0);update();});
 update();
 </script>
+  </main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -164,9 +172,9 @@ update();
           <li><a href="contact.html">Contact</a></li>
         </ul></div>
         <div class="footer-col"><h4>Services</h4><ul>
-          <li><a href="services.html">Engineering Talent</a></li>
-          <li><a href="services.html">EPC Support</a></li>
-          <li><a href="services.html">Energy Partnerships</a></li>
+          <li><a href="services.html#talent">Engineering Talent</a></li>
+          <li><a href="services.html#epc">EPC Support</a></li>
+          <li><a href="services.html#energy">Energy Partnerships</a></li>
           <li><a href="focus.html">Focus Areas</a></li>
         </ul></div>
         <div class="footer-col"><h4>Connect</h4><ul>
