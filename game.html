@@ -7,73 +7,29 @@
   <meta name="description" content="Mix energy sources to power a 100MW AI data center. Balance carbon, uptime, cost, and grid independence."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
-  <style>
-:root { --teal: #2563EB; }
-.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
-.tab{padding:.42rem 1.1rem;border:1.5px solid rgba(100,255,218,.3);border-radius:2rem;background:transparent;color:var(--slate);font-family:'DM Sans',sans-serif;font-size:.83rem;cursor:pointer;transition:all .2s}
-.tab:hover{border-color:var(--teal);color:var(--teal)}.tab.active{background:var(--teal);color:var(--navy);border-color:var(--teal);font-weight:600}
-.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
-@media(max-width:700px){.sim-grid{grid-template-columns:1fr}}
-.mw-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:1.5rem}
-.mw-big{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:#fff;transition:color .2s}
-.mw-big.over{color:#f87171}.mw-big.done{color:var(--teal)}
-.mw-of{font-size:.88rem;color:#475569}
-.e-row{margin-bottom:1.4rem}
-.e-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.22rem}
-.e-name{font-size:.9rem;color:#ccd6f6}.e-mw{font-size:.9rem;font-weight:600;color:var(--teal);min-width:3.5rem;text-align:right}
-.e-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.45rem}
-.etag{font-size:.66rem;padding:.1rem .45rem;border-radius:1rem;background:rgba(255,255,255,.06);color:#475569}
-input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:rgba(255,255,255,.1);outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--teal);cursor:pointer;transition:transform .15s}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);cursor:pointer;border:none}
-.reset-btn{margin-top:1rem;background:transparent;border:1px solid rgba(255,255,255,.12);color:#475569;font-family:'DM Sans',sans-serif;font-size:.83rem;padding:.42rem 1.25rem;border-radius:2rem;cursor:pointer;transition:all .2s}
-.reset-btn:hover{border-color:var(--teal);color:var(--teal)}
-.score-box{background:rgba(100,255,218,.05);border:1.5px solid rgba(100,255,218,.2);border-radius:14px;padding:1.75rem;text-align:center;margin-bottom:1.5rem}
-.score-num{font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:700;color:var(--teal);line-height:1}
-.score-den{font-size:1.1rem;color:#334155}
-.score-grade{font-size:.83rem;color:#475569;margin-top:.5rem;min-height:1.2em}
-.sub-row{display:flex;align-items:center;gap:.75rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.sub-row:last-child{border-bottom:none}
-.sub-name{font-size:.85rem;color:#64748b;min-width:8rem}
-.bar-wrap{flex:1;height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
-.bar-fill{height:100%;background:var(--teal);border-radius:2px;transition:width .35s ease;width:0%}
-.sub-val{font-size:.85rem;font-weight:600;color:var(--teal);min-width:2.5rem;text-align:right}
-.tip-box{background:rgba(255,255,255,.03);border-left:3px solid rgba(100,255,218,.4);border-radius:0 8px 8px 0;padding:.8rem 1rem;font-size:.83rem;color:#475569;line-height:1.6;margin-top:1.25rem}
-.tip-box strong{color:#ccd6f6}
-.why-box{margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.07)}
-.cta-card{margin-top:1.5rem;background:rgba(100,255,218,.04);border:1px solid rgba(100,255,218,.15);border-radius:12px;padding:1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-.cta-card p{font-size:.93rem;line-height:1.65;max-width:500px;margin:0}
-</style>
+  
   <link rel="canonical" href="https://vishvai.org/game.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Power Your Data Center - VishvAI"/>
   <meta property="og:description" content="Mix energy sources to power a 100MW AI data center. Balance carbon, uptime, cost, and grid independence."/>
   <meta property="og:url" content="https://vishvai.org/game.html"/>
+  <link rel="stylesheet" href="system.css"/>
+  <script defer src="ui.js"></script>
 </head>
-<body>
+<body class="game">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <button class="menu" aria-expanded="false" aria-controls="primary" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='false')">Menu</button>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="primary">Menu</button>
       <nav id="primary" class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html" aria-current="page" class="active">Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-
-  <div class="page-hero">
-    <div class="container">
-      <div class="lbl">Interactive Simulator</div>
-      <h1>Power Your <em>Data Center</em></h1>
-      <p class="sub">Mix energy sources to hit 100MW. Balance carbon emissions, uptime reliability, cost, and grid independence. The same tradeoffs real operators face every day.</p>
-    </div>
-  </div>
-
-  <div class="section">
+<header class="intro"><div class="container"><div><div class="lbl">Interactive simulator</div><h1>Power a 100 MW campus</h1><p>Pick a scenario and allocate exactly 100 MW. Compare the tradeoffs in this simplified model. Scores are illustrative.</p></div><img src="signal-8.svg" alt="" class="signal"></div></header><div class="section">
     <div class="container">
 
-      <div class="lbl" style="margin-bottom:.75rem">Scenario:</div>
+      <div class="lbl">Campus scenario</div>
       <div class="tabs">
         <button class="tab active" aria-pressed="true" data-s="greenfield">Greenfield Campus</button>
         <button class="tab" aria-pressed="false" data-s="retrofit">Retrofit Colo</button>
@@ -83,32 +39,29 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
       <div class="sim-grid">
         <div>
-          <div class="lbl">Energy Mix - drag to allocate megawatts</div>
-          <div class="mw-row"><span class="mw-big" id="total-mw">0</span><span class="mw-of">/ 100 MW allocated</span></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#128268; Utility Grid</span><span class="e-mw"><span id="v-grid">0</span> MW</span></div><div class="e-tags"><span class="etag">Moderate Carbon</span><span class="etag">Low Cost</span><span class="etag">Queue Risk</span></div><input type="range" id="s-grid" aria-label="Utility grid in megawatts" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#9889; Fuel Cells</span><span class="e-mw"><span id="v-fuel">0</span> MW</span></div><div class="e-tags"><span class="etag">Low Carbon</span><span class="etag">High Uptime</span><span class="etag">Med Cost</span></div><input type="range" id="s-fuel" aria-label="Fuel cells in megawatts" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#9728;&#65039; Solar PV</span><span class="e-mw"><span id="v-solar">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Low Cost</span><span class="etag">Intermittent</span></div><input type="range" id="s-solar" aria-label="Solar PV in megawatts" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#128167; Green Hydrogen</span><span class="e-mw"><span id="v-hydro">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Storage Capable</span><span class="etag">High Cost</span></div><input type="range" id="s-hydro" aria-label="Green hydrogen in megawatts" min="0" max="100" value="0"/></div>
-          <div class="e-row"><div class="e-top"><span class="e-name">&#128267; Battery Storage</span><span class="e-mw"><span id="v-batt">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Grid Firming</span><span class="etag">Med Cost</span></div><input type="range" id="s-batt" aria-label="Battery storage in megawatts" min="0" max="100" value="0"/></div>
-          <button class="reset-btn" id="reset-btn">&#8635; Reset</button>
+          <div class="lbl">Energy mix</div>
+          <div class="mw-row" aria-live="polite"><span class="mw-big" id="total-mw">0</span><span class="mw-of">/ 100 MW allocated</span></div>
+          <div id="mix" aria-hidden="true"></div><button class="sample" type="button">Try a sample mix</button><div class="e-row"><div class="e-top"><span class="e-name">Utility Grid</span><span class="e-mw"><span id="v-grid">0</span> MW</span></div><div class="e-tags"><span class="etag">Moderate Carbon</span><span class="etag">Low Cost</span><span class="etag">Queue Risk</span></div><input type="range" id="s-grid" aria-label="Utility grid in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">Fuel Cells</span><span class="e-mw"><span id="v-fuel">0</span> MW</span></div><div class="e-tags"><span class="etag">Low Carbon</span><span class="etag">High Uptime</span><span class="etag">Med Cost</span></div><input type="range" id="s-fuel" aria-label="Fuel cells in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">Solar PV</span><span class="e-mw"><span id="v-solar">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Low Cost</span><span class="etag">Intermittent</span></div><input type="range" id="s-solar" aria-label="Solar PV in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">Green Hydrogen</span><span class="e-mw"><span id="v-hydro">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Storage Capable</span><span class="etag">High Cost</span></div><input type="range" id="s-hydro" aria-label="Green hydrogen in megawatts" min="0" max="100" value="0"/></div>
+          <div class="e-row"><div class="e-top"><span class="e-name">Battery Storage</span><span class="e-mw"><span id="v-batt">0</span> MW</span></div><div class="e-tags"><span class="etag">Zero Carbon</span><span class="etag">Grid Firming</span><span class="etag">Med Cost</span></div><input type="range" id="s-batt" aria-label="Battery storage in megawatts" min="0" max="100" value="0"/></div>
+          <button class="reset-btn" id="reset-btn">Reset</button>
         </div>
         <div>
           <div class="lbl">Your Power Score</div>
-          <div class="score-box"><div class="lbl" style="color:#475569;margin-bottom:.5rem">Overall Score</div><div><span class="score-num" id="overall">0</span><span class="score-den"> / 100</span></div><div class="score-grade" id="grade">Allocate 100 MW to see your score</div></div>
+          <div class="score-box"><div class="lbl">Overall Score</div><div><span class="score-num" id="overall">0</span><span class="score-den"> / 100</span></div><div class="score-grade" id="grade" role="status">Allocate 100 MW to see your score</div></div>
           <div>
-            <div class="sub-row"><span class="sub-name">&#127807; Carbon</span><div class="bar-wrap"><div class="bar-fill" id="b-c"></div></div><span class="sub-val" id="n-c">-</span></div>
-            <div class="sub-row"><span class="sub-name">&#11014;&#65039; Uptime</span><div class="bar-wrap"><div class="bar-fill" id="b-u"></div></div><span class="sub-val" id="n-u">-</span></div>
-            <div class="sub-row"><span class="sub-name">&#128176; Cost Efficiency</span><div class="bar-wrap"><div class="bar-fill" id="b-k"></div></div><span class="sub-val" id="n-k">-</span></div>
-            <div class="sub-row"><span class="sub-name">&#127959;&#65039; Grid Independence</span><div class="bar-wrap"><div class="bar-fill" id="b-i"></div></div><span class="sub-val" id="n-i">-</span></div>
+            <div class="sub-row"><span class="sub-name">Carbon</span><div class="bar-wrap"><div class="bar-fill" id="b-c"></div></div><span class="sub-val" id="n-c">-</span></div>
+            <div class="sub-row"><span class="sub-name">Uptime</span><div class="bar-wrap"><div class="bar-fill" id="b-u"></div></div><span class="sub-val" id="n-u">-</span></div>
+            <div class="sub-row"><span class="sub-name">Cost Efficiency</span><div class="bar-wrap"><div class="bar-fill" id="b-k"></div></div><span class="sub-val" id="n-k">-</span></div>
+            <div class="sub-row"><span class="sub-name">Grid Independence</span><div class="bar-wrap"><div class="bar-fill" id="b-i"></div></div><span class="sub-val" id="n-i">-</span></div>
           </div>
           <div class="tip-box" id="tip"><strong>Tip:</strong> Fuel cells + battery storage is the fastest path to grid independence in 2026.</div>
         </div>
       </div>
 
-      <div class="why-box">
-        <div class="lbl">Why This Matters</div>
-        <p style="font-size:.95rem;max-width:700px;line-height:1.75">Grid interconnection queues in major US markets now stretch 4-7 years. Operators building AI data centers cannot wait. On-site generation, fuel cells, and storage are moving from backup roles to primary power supply - and the electrical engineers who can design and commission these hybrid systems are the rarest talent in infrastructure.</p>
-        <div class="cta-card"><p>Whether you are commissioning a fuel cell installation, retrofitting a colo for higher power density, or building a new AI campus - execution depends on who your electrical engineers are.</p><a href="contact.html" class="btn">Talk to VishvAI</a></div>
+      <div class="cta-card"><p>Planning a campus upgrade or a new build?</p><a href="contact.html" class="btn">Talk to VishvAI</a></div>
       </div>
 
     </div>
@@ -140,13 +93,15 @@ function update(){
   ["grid","fuel","solar","hydro","batt"].forEach(k=>document.getElementById("v-"+k).textContent=v[k]);
   const tEl=document.getElementById("total-mw");
   tEl.textContent=total;tEl.className="mw-big"+(total>100?" over":total===100?" done":"");
+  document.getElementById("mix").innerHTML=Object.values(v).map(amount=>'<span style="width:'+amount+'%"></span>').join("");
   const s=score(v,total);
-  document.getElementById("overall").textContent=s.overall;
+  document.getElementById("overall").textContent=total===100?s.overall:"–";
   const gEl=document.getElementById("grade");
   if(!total)gEl.textContent="Allocate 100 MW to see your score";
-  else if(total<100)gEl.textContent=total+" MW allocated - reach 100 MW to complete your design";
+  else if(total<100)gEl.textContent=(100-total)+" MW remaining";
+  else if(total>100)gEl.textContent="Remove "+(total-100)+" MW to score your design";
   else{const g=GRADES.find(x=>s.overall>=x.min);gEl.textContent=g?g.txt:"";}
-  const show=total>=100;
+  const show=total===100;
   [{b:"b-c",n:"n-c",v:s.c},{b:"b-u",n:"n-u",v:s.u},{b:"b-k",n:"n-k",v:s.k},{b:"b-i",n:"n-i",v:s.i}].forEach(d=>{
     document.getElementById(d.b).style.width=show?d.v+"%":"0%";
     document.getElementById(d.n).textContent=show?d.v:"-";
@@ -155,10 +110,15 @@ function update(){
 }
 ["grid","fuel","solar","hydro","batt"].forEach(k=>document.getElementById("s-"+k).addEventListener("input",update));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");scenario=b.dataset.s;update();}));
+document.querySelector(".sample").addEventListener("click",()=>{
+  ["grid","fuel","solar","hydro","batt"].forEach((k,i)=>document.getElementById("s-"+k).value=[45,25,10,5,15][i]);
+  update();
+});
 document.getElementById("reset-btn").addEventListener("click",()=>{["grid","fuel","solar","hydro","batt"].forEach(k=>document.getElementById("s-"+k).value=0);update();});
 update();
 </script>
-  </main>
+  
+</main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">

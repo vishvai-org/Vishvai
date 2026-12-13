@@ -13,94 +13,21 @@
   <meta property="og:title" content="VishvAI | Services"/>
   <meta property="og:description" content="Electrical engineering talent, EPC execution support, and energy technology partnerships for AI data center infrastructure."/>
   <meta property="og:url" content="https://vishvai.org/services.html"/>
+  <link rel="stylesheet" href="system.css"/>
+  <script defer src="ui.js"></script>
 </head>
-<body>
+<body class="services">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html"><img src="logo.svg" alt="VishvAI" class="logo"/></a>
-      <button class="menu" aria-expanded="false" aria-controls="primary" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='false')">Menu</button>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="primary">Menu</button>
       <nav id="primary" class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" aria-current="page" class="active">Services</a><a href="focus.html">Focus Areas</a><a href="mission.html">Mission</a><a href="careers.html">Careers</a><a href="blog.html">Insights</a><a href="game.html">Simulator</a><a href="contact.html" class="nav-cta">Contact Us</a></nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
-
-  <div class="page-hero">
-    <div class="container">
-      <div class="lbl">Services</div>
-      <h1>Built for the infrastructure operators who cannot afford to wait.</h1>
-      <p class="sub">Three service lines that reflect both the near-term operating model and the long-term strategic direction. We start where demand is most urgent and build toward something larger.</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="container">
-      <div style="display:grid;gap:2rem">
-
-        <div class="card card-teal">
-          <div style="display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start">
-            <div>
-              <div class="lbl">Service 01</div>
-              <h2 id="talent" style="font-size:1.45rem;margin-bottom:.6rem">Electrical Engineering Talent</h2>
-              <p style="font-size:.88rem;color:#475569;margin-bottom:1.25rem">The highest-demand capability in AI infrastructure today.</p>
-              <a href="contact.html" class="btn" style="font-size:.85rem">Discuss a Hire</a>
-            </div>
-            <div>
-              <p>Data centers, EPC contractors, and energy operators need electrical engineers with specific experience in high-density, mission-critical power environments. VishvAI focuses on engineers with backgrounds in power systems, high-voltage design, data center electrical operations, fuel cell and distributed energy commissioning, and infrastructure project execution.</p>
-              <div class="grid-2" style="margin-top:1.25rem;gap:1rem">
-                <div class="card" style="padding:1rem"><div class="lbl" style="margin-bottom:.4rem">Engagement Models</div><ul style="list-style:none;font-size:.86rem;color:#475569"><li>Contract placement</li><li>Project-based</li><li>Extended placement</li><li>Staff augmentation</li></ul></div>
-                <div class="card" style="padding:1rem"><div class="lbl" style="margin-bottom:.4rem">Engineering Focus</div><ul style="list-style:none;font-size:.86rem;color:#475569"><li>Power systems design</li><li>High-voltage electrical</li><li>Commissioning engineers</li><li>Energy systems / fuel cells</li></ul></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card card-teal">
-          <div style="display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start">
-            <div>
-              <div class="lbl">Service 02</div>
-              <h2 id="epc" style="font-size:1.45rem;margin-bottom:.6rem">EPC and Construction Support</h2>
-              <p style="font-size:.88rem;color:#475569;margin-bottom:1.25rem">Execution support for firms building on aggressive timelines.</p>
-              <a href="contact.html" class="btn" style="font-size:.85rem">Discuss a Project</a>
-            </div>
-            <div>
-              <p>EPC firms building data center and energy infrastructure operate with zero tolerance for engineering gaps. A commissioning delay is not a minor inconvenience - it is a project-level risk event. VishvAI provides engineering execution support across the project lifecycle: design review, specification development, commissioning management, and as-built documentation.</p>
-              <div class="grid-2" style="margin-top:1.25rem;gap:1rem">
-                <div class="card" style="padding:1rem"><div class="lbl" style="margin-bottom:.4rem">Delivery Areas</div><ul style="list-style:none;font-size:.86rem;color:#475569"><li>Design review and specs</li><li>Commissioning management</li><li>IST and test scripting</li><li>As-built documentation</li></ul></div>
-                <div class="card" style="padding:1rem"><div class="lbl" style="margin-bottom:.4rem">Project Types</div><ul style="list-style:none;font-size:.86rem;color:#475569"><li>Greenfield data centers</li><li>Colo densification</li><li>Campus power expansion</li><li>On-site generation</li></ul></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card card-teal">
-          <div style="display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start">
-            <div>
-              <div class="lbl">Service 03</div>
-              <h2 id="energy" style="font-size:1.45rem;margin-bottom:.6rem">Energy Technology Partnerships</h2>
-              <p style="font-size:.88rem;color:#475569;margin-bottom:1.25rem">Commercial pathways for fuel cell, hydrogen, and distributed energy companies.</p>
-              <a href="contact.html" class="btn" style="font-size:.85rem">Explore a Partnership</a>
-            </div>
-            <div>
-              <p>Fuel cell, hydrogen, and distributed storage companies have compelling technology for the data center power challenge. The constraint is not the technology - it is the commercial pathway. VishvAI develops co-sell, referral, and channel partnership arrangements with energy technology companies whose products can address primary or backup power supply at data center scale.</p>
-              <div class="card" style="padding:1rem;margin-top:1.25rem"><div class="lbl" style="margin-bottom:.5rem">Strong Partnership Candidates</div><div class="grid-2" style="gap:.3rem 1.5rem"><span style="font-size:.86rem;color:#475569">Technology relevant to primary or backup power at scale</span><span style="font-size:.86rem;color:#475569">Commercial deployments or credible pilot results</span><span style="font-size:.86rem;color:#475569">Interest in co-sell or channel arrangements</span><span style="font-size:.86rem;color:#475569">Willingness to engage technically with infrastructure buyers</span></div></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <div class="cta-band">
-    <div class="container">
-      <h2>Ready to talk through your engineering needs?</h2>
-      <p>Whether you are staffing a project, looking for execution support, or exploring an energy partnership - we would like to hear from you.</p>
-      <a href="contact.html" class="btn">Get in Touch</a>
-    </div>
-  </div>
-
-  </main>
+<header class="intro"><div class="container"><div><div class="lbl">Services</div><h1>Electrical engineering for data centers</h1><p>Find a specialist, strengthen your construction team or explore on-site power options.</p></div><img src="signal-1.svg" alt="" class="signal"></div></header><div class="container spread"><nav class="jumps" aria-label="On this page"><a href="#talent">Engineering talent</a><a href="#epc">Construction</a><a href="#energy">Energy partnerships</a></nav><section class="pair" id="talent"><div><h2>Electrical engineering talent</h2><p>Add a specialist for a commissioning window or bring in long-term support for operations. We offer contract, project-based and extended placements.</p><a class="btn" href="contact.html#hiring">Discuss a hire</a></div><ul class="list"><li>Power systems design</li><li>High-voltage electrical engineering</li><li>Commissioning and acceptance testing</li><li>Fuel cells and distributed energy</li></ul></section><section class="pair" id="epc"><div><h2>EPC and construction support</h2><p>Coordinate electrical work across greenfield builds, colocation upgrades and campus expansions. We support engineering, procurement and construction teams through handover.</p><a class="btn" href="contact.html#construction">Discuss a project</a></div><ul class="list"><li>Design and specification review</li><li>Commissioning management</li><li>Integrated systems testing and test scripts</li><li>As-built documentation</li></ul></section><section class="pair" id="energy"><div><h2>Energy technology partnerships</h2><p>We connect energy providers with operators assessing new sources of primary or backup power. Tell us about your deployment history, capacity and integration requirements.</p><a class="btn" href="contact.html#partner">Explore a partnership</a></div><ul class="list"><li>Fuel cell systems</li><li>Hydrogen technologies</li><li>Distributed storage</li><li>On-site generation</li></ul></section></div>
+</main>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
